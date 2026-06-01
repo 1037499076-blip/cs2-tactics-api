@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="apple-mobile-web-app-title" content="CS2战术">
+
+<meta name="theme-color" content="#0D1117">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="/manifest.json">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230D1117'/><text x='90' y='105' text-anchor='middle' font-size='76' font-family='Arial' font-weight='bold' fill='%23FF6B35'>CS</text></svg>">
+
+<title>CS2战术大师</title>
+
+<style>
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body { overscroll-behavior: none; }
+
+:root {
+
+  --brand-primary: #FF6B35;
+
+  --brand-secondary: #1B998B;
+
+  --bg-primary: #0D1117;
+
+  --bg-secondary: #161B22;
+
+  --bg-tertiary: #21262D;
+
+  --text-primary: #F0F6FC;
+
+  --text-secondary: #8B949E;
+
+  --text-tertiary: #484F58;
+
+  --smoke-color: #58A6FF;
+
+  --flash-color: #FFA657;
+
+  --fire-color: #F85149;
+
+  --he-color: #D2A8FF;
+
+  --pro-gold: #FFD700;
+
+  --success-green: #3FB950;
+
+  --warning-yellow: #D29922;
+
+  --error-red: #F85149;
+
+  --t-side: #F0C040;
+
+  --ct-side: #5B9BD5;
+
+  --card-radius: 12px;
+
+  --h-padding: 16px;
+
+}
+
+body { font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif; background:#000; color:var(--text-primary); overflow:hidden; height:100vh; }
+
+.phone-frame { width:390px; height:844px; margin:0 auto; background:var(--bg-primary); position:relative; overflow:hidden; border-radius:40px; border:3px solid #333; box-shadow:0 0 60px rgba(0,0,0,0.5); }
+
+@media(max-width:420px){ .phone-frame{width:100vw;height:100vh;border-radius:0;border:none;box-shadow:none;} }
+
+.status-bar { height:54px; background:var(--bg-primary); display:flex; align-items:flex-end; justify-content:space-between; padding:0 24px 8px; position:relative; z-index:100; }
+
+.status-bar .time { font-size:15px; font-weight:600; }
+
+.status-bar .icons { display:flex; gap:6px; align-items:center; font-size:13px; }
+
+.dynamic-island { width:126px; height:36px; background:#000; border-radius:20px; position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:101; }
+
+.nav-bar { height:44px; background:var(--bg-primary); display:flex; align-items:center; justify-content:center; position:relative; padding:0 var(--h-padding); border-bottom:1px solid rgba(255,255,255,0.06); }
+
+.nav-bar .title { font-size:17px; font-weight:600; }
+
+.tab-content { height:calc(100% - 54px - 44px - 83px); overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; scroll-behavior:smooth; }
+
+.tab-content::-webkit-scrollbar { display:none; }
+
+.tab-bar { position:absolute; bottom:0; left:0; right:0; height:83px; background:rgba(13,17,23,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); display:flex; align-items:flex-start; justify-content:space-around; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08); z-index:100; }
+
+.tab-item { display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; padding:4px 12px; transition:all .2s; }
+
+.tab-item .icon { font-size:22px; color:var(--text-tertiary); transition:color .2s; }
+
+.tab-item .label { font-size:10px; color:var(--text-tertiary); transition:color .2s; }
+
+.tab-item.active .icon { color:var(--brand-primary); }
+
+.tab-item.active .label { color:var(--brand-primary); font-weight:500; }
+
+
+
+/* ===== NEW DROPDOWN FILTER BAR (Reference Image Style) ===== */
+
+.filter-panel { padding:10px var(--h-padding) 6px; background:var(--bg-primary); position:sticky; top:0; z-index:50; }
+
+.filter-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+.filter-grid-row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+
+.filter-dropdown { background:var(--bg-tertiary); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:8px 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:all .2s; min-height:38px; }
+
+.filter-dropdown:active { background:var(--bg-secondary); }
+
+.filter-dropdown .dd-text { font-size:13px; color:var(--text-primary); font-weight:500; display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; }
+
+.filter-dropdown .dd-text .dd-icon { font-size:14px; }
+
+.filter-dropdown .dd-arrow { font-size:11px; color:var(--text-tertiary); transition:transform .2s; }
+
+.filter-dropdown.open .dd-arrow { transform:rotate(180deg); }
+
+.filter-dropdown .dd-text .dd-label { color:var(--text-tertiary); font-size:12px; font-weight:400; }
+
+
+
+/* Dropdown Menu */
+
+.dd-menu { position:absolute; top:100%; left:0; right:0; background:var(--bg-secondary); border:1px solid rgba(255,255,255,0.08); border-radius:10px; margin:4px 0 0; max-height:280px; overflow-y:auto; z-index:200; display:none; box-shadow:0 8px 32px rgba(0,0,0,0.5); }
+
+.dd-menu.show { display:block; }
+
+.dd-item { padding:10px 14px; font-size:14px; color:var(--text-primary); cursor:pointer; transition:background .15s; display:flex; align-items:center; gap:8px; }
+
+.dd-item:active { background:var(--bg-tertiary); }
+
+.dd-item:first-child { border-radius:10px 10px 0 0; }
+
+.dd-item:last-child { border-radius:0 0 10px 10px; }
+
+.dd-item.selected { color:var(--brand-primary); font-weight:600; }
+
+.dd-item .dd-check { margin-left:auto; font-size:13px; opacity:0; }
+
+.dd-item.selected .dd-check { opacity:1; }
+
+.dd-divider { height:1px; background:rgba(255,255,255,0.06); margin:0 12px; }
+
+.filter-dropdown-wrap { position:relative; }
+
+
+
+/* ===== TAG FILTER ROWS (Reference Image Style) ===== */
+
+.tag-filter-section { padding:8px 0 4px; }
+
+.tag-filter-label { font-size:11px; color:var(--text-tertiary); margin-bottom:6px; padding-left:var(--h-padding); font-weight:500; }
+
+.tag-filter-row { display:flex; gap:6px; overflow-x:auto; padding:0 var(--h-padding) 6px; -webkit-overflow-scrolling:touch; }
+
+.tag-filter-row::-webkit-scrollbar { display:none; }
+
+.tag-chip { display:flex; align-items:center; gap:4px; padding:5px 12px; border-radius:16px; background:var(--bg-tertiary); border:1px solid rgba(255,255,255,0.06); cursor:pointer; white-space:nowrap; flex-shrink:0; transition:all .15s; font-size:12px; color:var(--text-secondary); font-weight:500; }
+
+.tag-chip:active { transform:scale(0.95); }
+
+.tag-chip.active { background:var(--brand-primary); color:#fff; border-color:var(--brand-primary); }
+
+.tag-chip.active .chip-icon { filter:none; }
+
+.tag-chip .chip-icon { font-size:13px; }
+
+.tag-divider { width:1px; background:rgba(255,255,255,0.08); margin:0 2px; flex-shrink:0; align-self:stretch; min-height:20px; }
+
+
+
+/* Side-specific tag colors when active */
+
+.tag-chip.side-t.active { background:var(--t-side); border-color:var(--t-side); }
+
+.tag-chip.side-ct.active { background:var(--ct-side); border-color:var(--ct-side); }
+
+
+
+/* Throw method highlight - jump throw gets special treatment */
+
+.tag-chip.throw-jump.active { background:linear-gradient(135deg,var(--brand-primary),#FF8F5D); border-color:var(--brand-primary); }
+
+
+
+/* Card Grid */
+
+.card-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:6px var(--h-padding) 20px; }
+
+.card { background:var(--bg-secondary); border-radius:var(--card-radius); overflow:hidden; cursor:pointer; transition:transform .15s; }
+
+.card:active { transform:scale(0.97); }
+
+.card-img { width:100%; aspect-ratio:16/10; background:var(--bg-tertiary); position:relative; overflow:hidden; }
+
+.card-img img { width:100%; height:100%; object-fit:cover; }
+
+.card-img .gradient { position:absolute; bottom:0; left:0; right:0; height:50%; background:linear-gradient(transparent, rgba(22,27,34,0.85)); }
+
+.card-img .video-badge { position:absolute; top:6px; right:6px; background:rgba(0,0,0,0.7); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:8px; display:flex; align-items:center; gap:3px; }
+
+.card-img .fav-btn { position:absolute; top:6px; left:6px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; }
+
+.card-img .fav-btn .heart { font-size:16px; color:rgba(255,255,255,0.7); transition:color .2s; }
+
+.card-img .fav-btn .heart.liked { color:var(--error-red); }
+
+.card-body { padding:8px 10px 10px; }
+
+.card-title { font-size:13px; font-weight:600; color:var(--text-primary); line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.card-sub { font-size:10px; color:var(--text-tertiary); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.card-tags { display:flex; gap:5px; margin-top:8px; flex-wrap:nowrap; align-items:center; overflow:hidden; }
+
+.tag { display:inline-flex; align-items:center; gap:3px; padding:2px 9px; border-radius:12px; font-size:10px; font-weight:500; border:1px solid transparent; white-space:nowrap; flex-shrink:0; }
+
+.tag .tag-icon { font-size:9px; line-height:1; }
+
+
+
+/* Tactic Card */
+
+.tactic-card { background:var(--bg-secondary); border-radius:var(--card-radius); overflow:hidden; margin:0 var(--h-padding) 10px; cursor:pointer; transition:transform .15s; }
+
+.tactic-card:active { transform:scale(0.98); }
+
+.tactic-card .card-img { aspect-ratio:16/9; }
+
+.tactic-card .card-body { padding:10px; }
+
+.tactic-card .card-title { font-size:15px; white-space:normal; line-height:1.4; }
+
+.tactic-card .card-desc { font-size:12px; color:var(--text-secondary); margin-top:4px; line-height:1.4; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+
+.tactic-card .card-tags { margin-top:8px; }
+
+.section-header { display:flex; align-items:center; justify-content:space-between; padding:14px var(--h-padding) 6px; }
+
+.section-header .title { font-size:17px; font-weight:700; color:var(--text-primary); }
+
+.section-header .more { font-size:14px; color:var(--brand-primary); cursor:pointer; }
+
+.team-header { display:flex; align-items:center; gap:8px; padding:10px var(--h-padding) 6px; }
+
+.team-header .team-logo { width:24px; height:24px; border-radius:50%; background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--brand-primary); }
+
+.team-header .team-name { font-size:15px; font-weight:700; }
+
+.h-scroll { display:flex; gap:10px; padding:6px var(--h-padding); overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+.h-scroll::-webkit-scrollbar { display:none; }
+
+.h-scroll .card { min-width:200px; max-width:200px; flex-shrink:0; }
+
+
+
+/* Timeline */
+
+.timeline { padding:12px var(--h-padding); }
+
+.timeline-track { position:relative; padding-left:32px; }
+
+.timeline-track::before { content:''; position:absolute; left:11px; top:0; bottom:0; width:2px; background:var(--bg-tertiary); }
+
+.timeline-node { position:relative; padding-bottom:16px; }
+
+.timeline-node:last-child { padding-bottom:0; }
+
+.timeline-dot { position:absolute; left:-32px; top:2px; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; border:2px solid; z-index:1; }
+
+.timeline-dot.smoke { background:rgba(88,166,255,0.15); border-color:var(--smoke-color); color:var(--smoke-color); }
+
+.timeline-dot.flash { background:rgba(255,166,87,0.15); border-color:var(--flash-color); color:var(--flash-color); }
+
+.timeline-dot.fire { background:rgba(248,81,73,0.15); border-color:var(--fire-color); color:var(--fire-color); }
+
+.timeline-dot.he { background:rgba(210,168,255,0.15); border-color:var(--he-color); color:var(--he-color); }
+
+.timeline-dot.push { background:rgba(63,185,80,0.15); border-color:var(--success-green); color:var(--success-green); }
+
+.timeline-content { background:var(--bg-secondary); border-radius:10px; padding:10px 12px; }
+
+.timeline-time { font-size:11px; font-weight:600; color:var(--brand-primary); margin-bottom:4px; }
+
+.timeline-action { font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:2px; }
+
+.timeline-detail { font-size:12px; color:var(--text-secondary); line-height:1.4; }
+
+.timeline-badge { position:absolute; right:8px; top:6px; font-size:10px; color:var(--pro-gold); background:rgba(255,215,0,0.1); padding:2px 6px; border-radius:8px; }
+
+
+
+/* Profile */
+
+.profile-header { display:flex; flex-direction:column; align-items:center; padding:20px; background:var(--bg-secondary); border-radius:var(--card-radius); margin:8px var(--h-padding); gap:12px; }
+
+.profile-avatar { width:64px; height:64px; border-radius:50%; background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; font-size:28px; color:var(--text-tertiary); }
+
+.profile-rank { display:flex; align-items:center; gap:4px; font-size:13px; color:var(--text-secondary); }
+
+.profile-stats { display:flex; gap:32px; }
+
+.profile-stat { display:flex; flex-direction:column; align-items:center; gap:2px; }
+
+.profile-stat .val { font-size:22px; font-weight:700; color:var(--text-primary); }
+
+.profile-stat .lbl { font-size:11px; color:var(--text-secondary); }
+
+.profile-card { background:var(--bg-secondary); border-radius:var(--card-radius); margin:8px var(--h-padding); overflow:hidden; }
+
+.profile-row { display:flex; align-items:center; padding:14px 12px; gap:12px; cursor:pointer; }
+
+.profile-row + .profile-row { border-top:1px solid var(--bg-tertiary); }
+
+.profile-row .row-icon { width:20px; text-align:center; font-size:18px; }
+
+.profile-row .row-title { flex:1; font-size:15px; color:var(--text-primary); }
+
+.profile-row .row-detail { font-size:13px; color:var(--text-tertiary); }
+
+.profile-row .row-arrow { font-size:12px; color:var(--text-tertiary); }
+
+
+
+/* Search */
+
+.search-bar { margin:8px var(--h-padding); background:var(--bg-tertiary); border-radius:10px; padding:10px 12px; display:flex; align-items:center; gap:8px; }
+
+.search-bar .search-icon { font-size:15px; color:var(--text-tertiary); }
+
+.search-bar input { flex:1; background:none; border:none; outline:none; color:var(--text-primary); font-size:15px; font-family:inherit; }
+
+.search-bar input::placeholder { color:var(--text-tertiary); }
+
+
+
+/* Detail Modal */
+
+.modal-overlay { position:absolute; inset:0; background:rgba(0,0,0,0.6); z-index:200; opacity:0; pointer-events:none; transition:opacity .3s; }
+
+.modal-overlay.show { opacity:1; pointer-events:auto; }
+
+.modal-sheet { position:absolute; bottom:0; left:0; right:0; max-height:85%; background:var(--bg-primary); border-radius:20px 20px 0 0; z-index:201; transform:translateY(100%); transition:transform .3s ease-out; overflow-y:auto; }
+
+.modal-sheet.show { transform:translateY(0); }
+
+.modal-handle { width:36px; height:4px; background:var(--text-tertiary); border-radius:2px; margin:10px auto; }
+
+.modal-sheet .modal-content { padding:0 var(--h-padding) 40px; }
+
+/* Detail - minimal style */
+
+.detail-cover { width:100%; aspect-ratio:16/10; background:var(--bg-tertiary); border-radius:14px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; cursor:pointer; }
+
+.detail-cover img { width:100%; height:100%; object-fit:cover; }
+
+.detail-cover .play-btn { width:48px; height:48px; border-radius:50%; background:rgba(0,0,0,0.55); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,0.2); }
+
+.detail-cover .play-btn span { font-size:18px; color:#fff; margin-left:2px; }
+
+.detail-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px; }
+
+.detail-header .title-area { flex:1; min-width:0; }
+
+.detail-header .title-area h2 { font-size:20px; font-weight:700; margin:0; line-height:1.3; }
+
+.detail-header .title-area .subtitle { font-size:13px; color:var(--text-secondary); margin-top:2px; }
+
+.detail-header .fav-btn { width:36px; height:36px; border-radius:50%; background:var(--bg-secondary); border:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; margin-top:2px; font-size:16px; transition:all .2s; }
+
+.detail-header .fav-btn.active { background:rgba(255,107,53,0.12); border-color:rgba(255,107,53,0.3); }
+
+.detail-tags { display:flex; gap:5px; margin-bottom:14px; flex-wrap:nowrap; overflow:hidden; }
+
+.detail-desc { font-size:13px; color:var(--text-secondary); line-height:1.6; padding:12px 14px; background:var(--bg-secondary); border-radius:12px; margin-bottom:12px; }
+
+
+
+/* Detail steps images */
+
+.detail-steps { display:flex; flex-direction:column; gap:12px; }
+
+.detail-step { background:var(--bg-secondary); border-radius:12px; overflow:hidden; }
+
+.detail-step .step-header { display:flex; align-items:center; gap:8px; padding:10px 12px 0; }
+
+.detail-step .step-num { width:24px; height:24px; border-radius:50%; background:var(--brand-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+
+.detail-step .step-title { font-size:14px; font-weight:600; color:var(--text-primary); }
+
+.detail-step .step-img { width:100%; aspect-ratio:16/10; background:var(--bg-tertiary); position:relative; overflow:hidden; margin-top:8px; }
+
+.detail-step .step-img img { width:100%; height:100%; object-fit:cover; }
+
+.detail-step .step-img .img-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--text-tertiary); font-size:13px; }
+
+.detail-step .step-img .img-placeholder span { font-size:28px; }
+
+
+
+/* Empty */
+
+.empty-state { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 40px; text-align:center; }
+
+.empty-state .icon { font-size:48px; color:var(--text-tertiary); margin-bottom:16px; }
+
+.empty-state .title { font-size:17px; font-weight:600; color:var(--text-primary); margin-bottom:8px; }
+
+.empty-state .subtitle { font-size:14px; color:var(--text-secondary); line-height:1.5; }
+
+
+
+/* Page */
+
+.page { display:none; }
+
+.page.active { display:block; }
+
+
+
+/* Pro Banner */
+
+.pro-banner { background:linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,107,53,0.12)); border:1px solid rgba(255,215,0,0.25); border-radius:12px; padding:14px 16px; margin:8px var(--h-padding); display:flex; align-items:center; gap:12px; cursor:pointer; }
+
+.pro-banner .pro-icon { font-size:28px; }
+
+.pro-banner .pro-text { flex:1; }
+
+.pro-banner .pro-title { font-size:14px; font-weight:600; color:var(--pro-gold); }
+
+.pro-banner .pro-subtitle { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+
+
+
+/* Result count */
+
+.result-count { padding:0 var(--h-padding) 4px; font-size:12px; color:var(--text-tertiary); }
+
+
+
+/* ===== COMMUNITY / DISCOVER REDESIGN ===== */
+
+.community-tabs { display:flex; gap:0; padding:0 var(--h-padding); margin-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.06); }
+
+.community-tab { flex:1; text-align:center; padding:10px 0; font-size:14px; color:var(--text-secondary); cursor:pointer; position:relative; transition:color .2s; font-weight:500; }
+
+.community-tab.active { color:var(--brand-primary); font-weight:600; }
+
+.community-tab.active::after { content:''; position:absolute; bottom:-1px; left:20%; right:20%; height:2px; background:var(--brand-primary); border-radius:2px; }
+
+
+
+.community-feed-item { background:var(--bg-secondary); border-radius:var(--card-radius); margin:0 var(--h-padding) 10px; overflow:hidden; }
+
+.community-header { display:flex; align-items:center; gap:10px; padding:12px 14px 8px; }
+
+.community-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+
+.community-user-info { flex:1; }
+
+.community-username { font-size:14px; font-weight:600; color:var(--text-primary); }
+
+.community-user-meta { font-size:11px; color:var(--text-tertiary); }
+
+.community-badge { font-size:10px; padding:2px 6px; border-radius:6px; font-weight:600; }
+
+.community-badge.creator { background:rgba(255,107,53,0.15); color:var(--brand-primary); }
+
+.community-badge.pro { background:rgba(255,215,0,0.15); color:var(--pro-gold); }
+
+.community-desc { padding:0 14px 8px; font-size:14px; color:var(--text-primary); line-height:1.5; }
+
+.community-video-wrap { width:100%; aspect-ratio:16/10; background:var(--bg-tertiary); position:relative; overflow:hidden; cursor:pointer; }
+
+.community-video-wrap img { width:100%; height:100%; object-fit:cover; }
+
+.community-video-wrap .play-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.2); }
+
+.community-video-wrap .play-overlay .play-circle { width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; font-size:18px; color:#fff; }
+
+.community-tags { padding:8px 14px; display:flex; gap:4px; flex-wrap:wrap; }
+
+.community-actions { display:flex; align-items:center; padding:6px 14px 12px; gap:20px; }
+
+.community-action { display:flex; align-items:center; gap:4px; font-size:13px; color:var(--text-secondary); cursor:pointer; padding:4px 0; transition:color .2s; }
+
+.community-action.liked { color:var(--error-red); }
+
+.community-action.liked .action-icon { font-size:18px; }
+
+.community-action .action-icon { font-size:16px; transition:transform .2s; }
+
+.community-action:active .action-icon { transform:scale(1.3); }
+
+
+
+/* Leaderboard */
+
+.leaderboard { margin:8px var(--h-padding); background:var(--bg-secondary); border-radius:var(--card-radius); overflow:hidden; }
+
+.lb-row { display:flex; align-items:center; padding:12px 14px; gap:10px; cursor:pointer; transition:background .15s; }
+
+.lb-row:active { background:var(--bg-tertiary); }
+
+.lb-row + .lb-row { border-top:1px solid rgba(255,255,255,0.04); }
+
+.lb-rank { width:24px; text-align:center; font-size:16px; font-weight:700; flex-shrink:0; }
+
+.lb-rank.gold { color:var(--pro-gold); }
+
+.lb-rank.silver { color:#C0C0C0; }
+
+.lb-rank.bronze { color:#CD7F32; }
+
+.lb-avatar { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+
+.lb-info { flex:1; }
+
+.lb-name { font-size:14px; font-weight:600; }
+
+.lb-sub { font-size:11px; color:var(--text-tertiary); }
+
+.lb-stat { text-align:right; }
+
+.lb-stat .lb-likes { font-size:14px; font-weight:600; color:var(--brand-primary); }
+
+.lb-stat .lb-label { font-size:10px; color:var(--text-tertiary); }
+
+
+
+/* Upload CTA */
+
+.upload-cta { background:linear-gradient(135deg, var(--brand-primary), #FF8C5A); border-radius:12px; padding:14px 16px; margin:8px var(--h-padding); display:flex; align-items:center; gap:12px; cursor:pointer; }
+
+.upload-cta:active { opacity:0.9; }
+
+.upload-cta .upload-icon { width:40px; height:40px; background:rgba(255,255,255,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+
+.upload-cta .upload-text .upload-title { font-size:15px; font-weight:700; color:#fff; }
+
+.upload-cta .upload-text .upload-sub { font-size:12px; color:rgba(255,255,255,0.8); margin-top:2px; }
+
+
+
+/* Comment */
+
+.comment-preview { padding:8px 14px 0; }
+
+.comment-item { display:flex; gap:8px; margin-bottom:8px; }
+
+.comment-avatar { width:24px; height:24px; border-radius:50%; background:var(--bg-tertiary); display:flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0; }
+
+.comment-body { flex:1; }
+
+.comment-user { font-size:12px; font-weight:600; }
+
+.comment-text { font-size:12px; color:var(--text-secondary); margin-top:1px; line-height:1.4; }
+
+.comment-time { font-size:10px; color:var(--text-tertiary); margin-top:2px; }
+
+
+
+/* ===== TEAM SELECTOR ===== */
+
+.tactic-filter-panel { padding:10px var(--h-padding) 6px; background:var(--bg-primary); position:sticky; top:0; z-index:50; }
+
+.tactic-filter-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:8px; -webkit-overflow-scrolling:touch; }
+
+.tactic-filter-row::-webkit-scrollbar { display:none; }
+
+.team-chip { display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:20px; background:var(--bg-tertiary); border:1px solid rgba(255,255,255,0.06); cursor:pointer; white-space:nowrap; flex-shrink:0; transition:all .2s; font-size:13px; color:var(--text-secondary); font-weight:500; }
+
+.team-chip:active { transform:scale(0.95); }
+
+.team-chip.active { background:var(--brand-primary); color:#fff; border-color:var(--brand-primary); }
+
+.team-chip .chip-logo { width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
+
+.team-chip.active .chip-logo { background:rgba(255,255,255,0.25); color:#fff; }
+
+.tactic-filter-dropdowns { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; padding-bottom:4px; }
+
+.tactic-filter-count { font-size:11px; color:var(--text-tertiary); padding-top:2px; padding-bottom:2px; }
+
+</style>
+
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'995f1dcaf5114bb78b635cf3371c88d0'
+    });
+  }catch(e){}
+})();
+</script></head>
+
+<body>
+
+<div class="phone-frame" id="phoneFrame">
+
+  <div class="dynamic-island"></div>
+
+  <div class="status-bar">
+
+    <span class="time" id="statusTime">19:38</span>
+
+    <span class="icons">📶 📡 🔋</span>
+
+  </div>
+
+
+
+  <!-- Page 0: 道具教程 -->
+
+  <div class="page active" id="page0">
+
+    <div class="nav-bar"><span class="title">道具教程</span></div>
+
+    <div class="tab-content" id="feedContent">
+
+      <!-- Filter: Dropdowns (2 rows) -->
+
+      <div class="filter-panel">
+
+        <!-- Row 1: Map + Region (dropdowns) -->
+
+        <div class="filter-grid" style="grid-template-columns:1fr 1fr">
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('map')">
+
+              <div class="dd-text"><span class="dd-icon">🗺️</span><span id="ddMapText">荒漠迷城</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddMapMenu">
+
+              <div class="dd-item" data-val="mirage" onclick="selMap('mirage',this)">🗺️ 荒漠迷城 (Mirage)</div>
+
+              <div class="dd-item" data-val="dust2" onclick="selMap('dust2',this)">🏜️ 炙热沙城二 (Dust2)</div>
+
+              <div class="dd-item" data-val="inferno" onclick="selMap('inferno',this)">🏘️ 炼狱小镇 (Inferno)</div>
+
+              <div class="dd-item" data-val="anubis" onclick="selMap('anubis',this)">🏛️ 阿努比斯 (Anubis)</div>
+
+              <div class="dd-item" data-val="ancient" onclick="selMap('ancient',this)">🌿 远古遗迹 (Ancient)</div>
+
+              <div class="dd-item" data-val="nuke" onclick="selMap('nuke',this)">🏭 核子危机 (Nuke)</div>
+
+              <div class="dd-item" data-val="overpass" onclick="selMap('overpass',this)">🌉 死亡游乐园 (Overpass)</div>
+
+            </div>
+
+          </div>
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('region')">
+
+              <div class="dd-text"><span class="dd-icon">📍</span><span id="ddRegionText">全部区域</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddRegionMenu">
+
+              <div class="dd-item" data-val="all" onclick="selRegion('all',this)">📍 全部区域</div>
+
+              <div class="dd-divider"></div>
+
+              <div class="dd-item" data-val="A Site" onclick="selRegion('A Site',this)">🅰️ A区</div>
+
+              <div class="dd-item" data-val="B Site" onclick="selRegion('B Site',this)">🅱️ B区</div>
+
+              <div class="dd-item" data-val="Mid" onclick="selRegion('Mid',this)">🛤️ 中路</div>
+
+              <div class="dd-item" data-val="Window" onclick="selRegion('Window',this)">🪟 窗口</div>
+
+              <div class="dd-item" data-val="Connector" onclick="selRegion('Connector',this)">🔗 链接</div>
+
+              <div class="dd-item" data-val="B Short" onclick="selRegion('B Short',this)">↪️ B短</div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Row 2: Side + Type (dropdowns) -->
+
+        <div class="filter-grid" style="margin-top:8px">
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('side')">
+
+              <div class="dd-text"><span class="dd-icon">🛡️</span><span id="ddSideText">全部阵营</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddSideMenu">
+
+              <div class="dd-item" data-val="all" onclick="selSide('all',this)">🛡️ 全部阵营</div>
+
+              <div class="dd-divider"></div>
+
+              <div class="dd-item" data-val="T" onclick="selSide('T',this)">🔶 T方</div>
+
+              <div class="dd-item" data-val="CT" onclick="selSide('CT',this)">🔷 CT方</div>
+
+            </div>
+
+          </div>
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('type')">
+
+              <div class="dd-text"><span class="dd-icon">🎯</span><span id="ddTypeText">全部道具</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddTypeMenu">
+
+              <div class="dd-item" data-val="all" onclick="selType('all',this)">🎯 全部道具</div>
+
+              <div class="dd-divider"></div>
+
+              <div class="dd-item" data-val="smoke" onclick="selType('smoke',this)">💨 烟雾弹</div>
+
+              <div class="dd-item" data-val="flash" onclick="selType('flash',this)">✨ 闪光弹</div>
+
+              <div class="dd-item" data-val="fire" onclick="selType('fire',this)">🔥 燃烧弹</div>
+
+              <div class="dd-item" data-val="he" onclick="selType('he',this)">💥 手雷</div>
+
+            </div>
+
+          </div>
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('throw')">
+
+              <div class="dd-text"><span class="dd-icon">🦘</span><span id="ddThrowText">全部方式</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddThrowMenu">
+
+              <div class="dd-item" data-val="all" onclick="selThrow('all',this)">🎯 全部方式</div>
+
+              <div class="dd-divider"></div>
+
+              <div class="dd-item" data-val="跳投" onclick="selThrow('跳投',this)">🦘 跳投</div>
+
+              <div class="dd-item" data-val="站投" onclick="selThrow('站投',this)">🧍 站投</div>
+
+              <div class="dd-item" data-val="跑投" onclick="selThrow('跑投',this)">🏃 跑投</div>
+
+              <div class="dd-item" data-val="弹出" onclick="selThrow('弹出',this)">💫 弹出</div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="result-count" id="resultCount">加载中...</div>
+
+      </div>
+
+      <div class="card-grid" id="cardGrid"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Page 1: 职业战术 -->
+
+  <div class="page" id="page1">
+
+    <div class="nav-bar"><span class="title">职业战术</span></div>
+
+    <div class="tab-content">
+
+      <!-- Unified Filter Panel -->
+
+      <div class="tactic-filter-panel">
+
+        <div class="tactic-filter-row" id="teamChips"></div>
+
+        <div class="tactic-filter-dropdowns">
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('tmap')">
+
+              <div class="dd-text"><span class="dd-icon">🗺️</span><span id="ddTMapText">全部地图</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddTMapMenu">
+
+              <div class="dd-item" data-val="all" onclick="selTMap('all',this)">🗺️ 全部地图</div>
+
+              <div class="dd-item" data-val="mirage" onclick="selTMap('mirage',this)">🗺️ 荒漠迷城</div>
+
+              <div class="dd-item" data-val="dust2" onclick="selTMap('dust2',this)">🏜️ 炙热沙城二</div>
+
+              <div class="dd-item" data-val="inferno" onclick="selTMap('inferno',this)">🏘️ 炼狱小镇</div>
+
+            </div>
+
+          </div>
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('tside')">
+
+              <div class="dd-text"><span class="dd-icon">🛡️</span><span id="ddTSideText">全部阵营</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddTSideMenu">
+
+              <div class="dd-item" data-val="all" onclick="selTSide('all',this)">🛡️ 全部阵营</div>
+
+              <div class="dd-item" data-val="T" onclick="selTSide('T',this)">🔶 T方</div>
+
+              <div class="dd-item" data-val="CT" onclick="selTSide('CT',this)">🔷 CT方</div>
+
+            </div>
+
+          </div>
+
+          <div class="filter-dropdown-wrap">
+
+            <div class="filter-dropdown" onclick="toggleDropdown('ttype')">
+
+              <div class="dd-text"><span class="dd-icon">⚡</span><span id="ddTTypeText">全部类型</span></div>
+
+              <span class="dd-arrow">▼</span>
+
+            </div>
+
+            <div class="dd-menu" id="ddTTypeMenu">
+
+              <div class="dd-item" data-val="all" onclick="selTType('all',this)">⚡ 全部类型</div>
+
+              <div class="dd-item" data-val="execute" onclick="selTType('execute',this)">💣 爆弹进攻</div>
+
+              <div class="dd-item" data-val="retake" onclick="selTType('retake',this)">🔄 回防反打</div>
+
+              <div class="dd-item" data-val="default" onclick="selTType('default',this)">🛡️ 默认阵型</div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="tactic-filter-count" id="teamTacticsCount"></div>
+
+      </div>
+
+      <div id="tacticContent"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Page 2: 发现 (Community) -->
+
+  <div class="page" id="page2">
+
+    <div class="nav-bar">
+
+      <span class="title">发现</span>
+
+      <span style="position:absolute;right:16px;font-size:18px;cursor:pointer" onclick="showUploadModal()">📤</span>
+
+    </div>
+
+    <div class="tab-content">
+
+      <div class="search-bar">
+
+        <span class="search-icon">🔍</span>
+
+        <input type="text" placeholder="搜索道具、创作者、地图..." id="searchInput" oninput="handleSearch(this.value)">
+
+      </div>
+
+      <!-- Community Sub-tabs -->
+
+      <div class="community-tabs">
+
+        <div class="community-tab active" id="ctab_feed" onclick="switchCommunityTab('feed')">推荐</div>
+
+        <div class="community-tab" id="ctab_rank" onclick="switchCommunityTab('rank')">排行榜</div>
+
+        <div class="community-tab" id="ctab_hot" onclick="switchCommunityTab('hot')">🔥 热门</div>
+
+      </div>
+
+      <!-- Feed content (default) -->
+
+      <div id="communityContent">
+
+        <!-- Upload CTA -->
+
+        <div class="upload-cta" onclick="showUploadModal()">
+
+          <div class="upload-icon">📹</div>
+
+          <div class="upload-text">
+
+            <div class="upload-title">分享你的道具投掷</div>
+
+            <div class="upload-sub">录制并上传你的原创道具教学，获得社区点赞</div>
+
+          </div>
+
+        </div>
+
+        <!-- Dynamic feed items will be injected here -->
+
+        <div id="communityFeed"></div>
+
+      </div>
+
+      <!-- Rank content (hidden) -->
+
+      <div id="rankContent" style="display:none"></div>
+
+      <!-- Hot content (hidden) -->
+
+      <div id="hotContent" style="display:none"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Page 3: 我的 -->
+
+  <div class="page" id="page3">
+
+    <div class="nav-bar"><span class="title">我的</span></div>
+
+    <div class="tab-content">
+
+      <div class="profile-header">
+
+        <div class="profile-avatar">👤</div>
+
+        <div class="profile-rank">⭐ <span>高手 (15k-18k)</span></div>
+
+        <div class="profile-stats">
+
+          <div class="profile-stat"><span class="val" id="favCount">12</span><span class="lbl">收藏</span></div>
+
+          <div class="profile-stat"><span class="val">5</span><span class="lbl">已掌握</span></div>
+
+          <div class="profile-stat"><span class="val">3</span><span class="lbl">天连续</span></div>
+
+        </div>
+
+      </div>
+
+      <div class="pro-banner" onclick="showPaywall()">
+
+        <span class="pro-icon">👑</span>
+
+        <div class="pro-text">
+
+          <div class="pro-title">升级 Pro 会员</div>
+
+          <div class="pro-subtitle">解锁全部地图 · 职业战术 · 无限收藏</div>
+
+        </div>
+
+        <span style="color:var(--text-tertiary)">›</span>
+
+      </div>
+
+      <div class="profile-card">
+
+        <div class="profile-row" onclick="showUploadModal()" style="background:linear-gradient(135deg,rgba(255,107,53,0.08),rgba(255,107,53,0.02))">
+
+          <span class="row-icon">📹</span>
+
+          <span class="row-title" style="color:var(--brand-primary)">上传道具</span>
+
+          <span class="row-detail" style="color:var(--brand-primary);font-size:11px">创作者</span>
+
+          <span class="row-arrow" style="color:var(--brand-primary)">›</span>
+
+        </div>
+
+        <div class="profile-row" onclick="showToast('我的作品开发中')">
+
+          <span class="row-icon">📝</span>
+
+          <span class="row-title">我的作品</span>
+
+          <span class="row-detail">3个</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+        <div class="profile-row" onclick="showToast('点赞记录开发中')">
+
+          <span class="row-icon" style="color:var(--error-red)">👍</span>
+
+          <span class="row-title">点赞记录</span>
+
+          <span class="row-detail">28个</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+        <div class="profile-row" onclick="showToast('评论开发中')">
+
+          <span class="row-icon" style="color:var(--smoke-color)">💬</span>
+
+          <span class="row-title">我的评论</span>
+
+          <span class="row-detail">12条</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+      </div>
+
+      <div class="profile-card">
+
+        <div class="profile-row" onclick="showToast('收藏功能开发中')">
+
+          <span class="row-icon" style="color:var(--error-red)">❤️</span>
+
+          <span class="row-title">我的收藏</span>
+
+          <span class="row-detail">12个</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+        <div class="profile-row" onclick="showToast('学习进度开发中')">
+
+          <span class="row-icon" style="color:var(--success-green)">📊</span>
+
+          <span class="row-title">学习进度</span>
+
+          <span class="row-detail">5已掌握</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+      </div>
+
+      <div class="profile-card">
+
+        <div class="profile-row" onclick="showToast('设置页面开发中')">
+
+          <span class="row-icon" style="color:var(--text-secondary)">⚙️</span>
+
+          <span class="row-title">设置</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+        <div class="profile-row" onclick="showToast('关于页面开发中')">
+
+          <span class="row-icon" style="color:var(--brand-secondary)">ℹ️</span>
+
+          <span class="row-title">关于</span>
+
+          <span class="row-detail">v1.0.0</span>
+
+          <span class="row-arrow">›</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Tab Bar -->
+
+  <div class="tab-bar">
+
+    <div class="tab-item active" onclick="switchTab(0)"><span class="icon">☁️</span><span class="label">道具教程</span></div>
+
+    <div class="tab-item" onclick="switchTab(1)"><span class="icon">🛡️</span><span class="label">职业战术</span></div>
+
+    <div class="tab-item" onclick="switchTab(2)"><span class="icon">🔍</span><span class="label">发现</span></div>
+
+    <div class="tab-item" onclick="switchTab(3)"><span class="icon">👤</span><span class="label">我的</span></div>
+
+  </div>
+
+
+
+  <!-- Detail Modal -->
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+
+  <div class="modal-sheet" id="modalSheet">
+
+    <div class="modal-handle"></div>
+
+    <div class="modal-content" id="modalContent"></div>
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+// ===== DATA LOADING =====
+
+let MAPS = {}, UTILITIES = [], TEAMS = [];
+
+// ===== TACTICS (static) =====
+
+const TACTICS = [
+
+  // ===== FaZe Clan =====
+
+  {id:'t_faze_d2_a',name:'FaZe Dust2 A爆弹快攻',desc:'FaZe经典A点进攻战术，三烟封堵A大、CT和中门，闪光清A点后快攻进入。',teamId:'faze',teamName:'FaZe Clan',teamShort:'FaZe',eventName:'IEM Katowice 2026',mapId:'dust2',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1封锁中门烟雾',detail:'从T家中路封锁中门CT视野',key:true},
+
+      {t:1.5,type:'smoke',action:'T2封锁A大烟雾',detail:'从A小道投掷A大封锁烟',key:false},
+
+      {t:3,type:'smoke',action:'T3封锁CT烟雾',detail:'从A小道投掷CT封锁烟',key:false},
+
+      {t:4.5,type:'flash',action:'T1+T2同时弹出闪光',detail:'双闪光弹出清A点',key:true},
+
+      {t:5.5,type:'push',action:'全员A点推进',detail:'闪光爆开后立即推进进A点',key:true}
+
+    ]},
+
+  {id:'t_faze_mir_b',name:'FaZe Mirage B假做转A',desc:'FaZe招牌B假做战术，先造B段压力再快速转A，利用CT回防时间差击破A点。',teamId:'faze',teamName:'FaZe Clan',teamShort:'FaZe',eventName:'BLAST Premier 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 B窗口烟',detail:'封锁B窗口CT视野',key:true},
+
+      {t:0.5,type:'fire',action:'T2 B门外火',detail:'燃烧弹逼迫CT离开Van位',key:false},
+
+      {t:1,type:'flash',action:'T3 B门闪光',detail:'B门弹出闪光吸引CT注意',key:true},
+
+      {t:3,type:'push',action:'假装B段进攻',detail:'制造B段进攻声势',key:true},
+
+      {t:5,type:'smoke',action:'T4+T5 A点烟',detail:'快速转A投放A点封烟',key:true},
+
+      {t:6,type:'push',action:'全员转攻A点',detail:'CT回防不及，A点轻松拿下',key:true}
+
+    ]},
+
+  {id:'t_faze_nuke_ct',name:'FaZe Nuke外场控制',desc:'FaZe Nuke标志性外场控制战术，利用烟雾封锁铁板和秘密通道，建立外场压制。',teamId:'faze',teamName:'FaZe Clan',teamShort:'FaZe',eventName:'IEM Cologne 2026',mapId:'nuke',side:'T',type:'default',difficulty:'advanced',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1秘密通道烟',detail:'封锁CT秘密通道出口',key:true},
+
+      {t:1.5,type:'smoke',action:'T2铁板烟',detail:'封锁铁板CT架枪位',key:false},
+
+      {t:3,type:'flash',action:'T3外场闪光',detail:'外场弹出闪光清仓库',key:true},
+
+      {t:4,type:'push',action:'控制外场',detail:'3人控制外场等待时机',key:true}
+
+    ]},
+
+  // ===== NAVI =====
+
+  {id:'t_navi_mir_a',name:'NaVi Mirage A爆弹',desc:'NaVi标志性Mirage A进攻，利用窗口烟和连接烟创造信息差，配合精准闪光弹清点。',teamId:'navi',teamName:'NAVI',teamShort:'NaVi',eventName:'Major Copenhagen 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1窗口速烟',detail:'从T家投掷窗口烟雾弹',key:true},
+
+      {t:1,type:'smoke',action:'T2连接烟',detail:'从后巷封锁Jungle连接通道',key:false},
+
+      {t:2,type:'smoke',action:'T3楼梯烟',detail:'封锁A点楼梯入口',key:false},
+
+      {t:3.5,type:'flash',action:'T1+T2闪光弹',detail:'双闪光弹清A点架枪位',key:true},
+
+      {t:4,type:'push',action:'3人进A点',detail:'从Jungle和后巷同时进入A点',key:true},
+
+      {t:5,type:'flash',action:'T4第二波闪光',detail:'为A点推进提供第二波闪光掩护',key:false}
+
+    ]},
+
+  {id:'t_navi_inf_a',name:'NaVi Inferno A爆弹进攻',desc:'NaVi Inferno A点经典爆弹战术，利用Banana烟墙和多层闪光清A点。',teamId:'navi',teamName:'NAVI',teamShort:'NaVi',eventName:'ESL Pro League S21',mapId:'inferno',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 Banana烟墙',detail:'两颗烟封锁整个Banana通道',key:true},
+
+      {t:2,type:'smoke',action:'T2 CT烟',detail:'封锁CT出生点连接口',key:false},
+
+      {t:3,type:'flash',action:'T1+T3 顶层闪光',detail:'两颗闪光从顶部弹出清A',key:true},
+
+      {t:4,type:'he',action:'T4 A点投雷',detail:'向A点深处投掷手雷',key:false},
+
+      {t:5,type:'push',action:'全员进A',detail:'闪光清完后全员进入A点',key:true}
+
+    ]},
+
+  {id:'t_navi_d2_mid',name:'NaVi Dust2 中路分割',desc:'NaVi Dust2中路控制+分割战术，利用中路烟雾弹分割CT防守力量。',teamId:'navi',teamName:'NAVI',teamShort:'NaVi',eventName:'IEM Katowice 2026',mapId:'dust2',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 XBox烟',detail:'封锁XBox CT视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 中门烟',detail:'从中路投掷中门封烟',key:false},
+
+      {t:2,type:'push',action:'T1+T2 中路推进',detail:'两人从中路推进获得信息',key:true},
+
+      {t:3,type:'flash',action:'T3 A小闪光',detail:'从A小弹出闪光清A大',key:true},
+
+      {t:4,type:'push',action:'A小+B洞同时进',detail:'中路信息确认后A小B洞双线进',key:true}
+
+    ]},
+
+  // ===== G2 =====
+
+  {id:'t_g2_mir_b',name:'G2 Mirage B段Rush',desc:'G2招牌B段快攻战术，快速烟雾封锁B门和通风口，全员Rush B。',teamId:'g2',teamName:'G2 Esports',teamShort:'G2',eventName:'BLAST Premier 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1封锁B门烟',detail:'从公寓阳台封锁B门入口',key:true},
+
+      {t:0.5,type:'smoke',action:'T2封锁通风口烟',detail:'从中路投掷通风口封锁烟',key:false},
+
+      {t:1.5,type:'fire',action:'T3 B外火',detail:'向B外投放燃烧弹',key:false},
+
+      {t:2,type:'flash',action:'T1弹出B门闪光',detail:'从B外向B内弹出闪光弹',key:true},
+
+      {t:2.5,type:'push',action:'全员Rush B',detail:'闪光爆开后全员冲入B点',key:true}
+
+    ]},
+
+  {id:'t_g2_d2_ct_a',name:'G2 Dust2 A点CT防守',desc:'G2的Dust2 A点CT防守阵型，利用A小烟和交叉火力建立A点铁桶防线。',teamId:'g2',teamName:'G2 Esports',teamShort:'G2',eventName:'IEM Cologne 2026',mapId:'dust2',side:'CT',type:'default',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'CT1 A小烟',detail:'从A平台封锁A小入口',key:true},
+
+      {t:1,type:'smoke',action:'CT2 A大烟',detail:'从A大内封锁A大入口',key:false},
+
+      {t:2,type:'fire',action:'CT3 A小火',detail:'A小被破烟后补火',key:true},
+
+      {t:3,type:'he',action:'CT1 A大投雷',detail:'A大被推时投掷手雷',key:false}
+
+    ]},
+
+  // ===== Vitality 小蜜蜂 =====
+
+  {id:'t_vit_d2_ct',name:'Vitality Dust2 B点防守',desc:'Vitality经典B点CT防守战术，利用B隧道烟和时间差创造交叉火力。',teamId:'vitality',teamName:'Team Vitality',teamShort:'VIT',eventName:'IEM Cologne 2026',mapId:'dust2',side:'CT',type:'default',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'CT1 B隧道烟',detail:'从B平台封锁隧道入口',key:true},
+
+      {t:2,type:'flash',action:'CT1 B门闪光',detail:'T方推进时从B门弹出闪光',key:true},
+
+      {t:3,type:'he',action:'CT2 B外投雷',detail:'向B外投掷手雷造成伤害',key:false}
+
+    ]},
+
+  {id:'t_vit_mir_a',name:'小蜜蜂 Mirage A进攻',desc:'Vitality招牌Mirage A进攻，ZywOo标志性窗口速烟配合Jungle推进，时序精确。',teamId:'vitality',teamName:'Team Vitality',teamShort:'VIT',eventName:'BLAST Paris 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1窗口速烟(0.8s)',detail:'ZywOo标志性的快速窗口烟',key:true},
+
+      {t:1,type:'smoke',action:'T2楼梯烟',detail:'封锁A点楼梯',key:false},
+
+      {t:1.5,type:'smoke',action:'T3连接烟',detail:'封锁Jungle连接通道',key:false},
+
+      {t:3,type:'flash',action:'T1+T4双闪光',detail:'从Jungle和后巷同时弹出',key:true},
+
+      {t:4,type:'push',action:'ZywOo带队进A',detail:'闪光清完后VIT快速进A',key:true}
+
+    ]},
+
+  {id:'t_vit_inf_b',name:'小蜜蜂 Inferno B进攻',desc:'Vitality Inferno B点进攻战术，烟雾封锁公寓和Banana后快速推进B点。',teamId:'vitality',teamName:'Team Vitality',teamShort:'VIT',eventName:'IEM Katowice 2026',mapId:'inferno',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1公寓烟',detail:'封锁B公寓CT视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 Banana口烟',detail:'封锁Banana出口',key:false},
+
+      {t:2,type:'flash',action:'T1+T3 B内双闪',detail:'两颗闪光清B点架枪位',key:true},
+
+      {t:3,type:'push',action:'3人进B',detail:'从Banana快速推进B点',key:true}
+
+    ]},
+
+  // ===== Spirit 绿龙 =====
+
+  {id:'t_spirit_mir_a',name:'绿龙 Mirage A进攻',desc:'Spirit招牌Mirage A进攻，donk的凶猛突破配合完美道具时序。',teamId:'spirit',teamName:'Team Spirit',teamShort:'Spirit',eventName:'IEM Dallas 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1窗口烟',detail:'快速封锁中门窗口',key:true},
+
+      {t:0.5,type:'smoke',action:'T2连接烟',detail:'封锁Jungle连接',key:false},
+
+      {t:1,type:'flash',action:'T1+T2弹出闪光',detail:'donk先闪后突破',key:true},
+
+      {t:2,type:'push',action:'donk突破Jungle',detail:'donk第一时间从Jungle进A',key:true},
+
+      {t:3,type:'smoke',action:'T3楼梯烟',detail:'封锁A点楼梯口',key:false},
+
+      {t:3.5,type:'push',action:'全员跟进A点',detail:'donk创造空间后全员进入',key:true}
+
+    ]},
+
+  {id:'t_spirit_anb_a',name:'绿龙 Anubis A爆弹',desc:'Spirit Anubis招牌A进攻，利用中路水道控制配合A点爆弹。',teamId:'spirit',teamName:'Team Spirit',teamShort:'Spirit',eventName:'Major Copenhagen 2026',mapId:'anubis',side:'T',type:'execute',difficulty:'advanced',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1中路水道烟',detail:'封锁CT中路水道视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 A主烟',detail:'封锁A点主入口',key:false},
+
+      {t:2,type:'flash',action:'T3 A内闪光',detail:'从A外弹出清A架枪位',key:true},
+
+      {t:3,type:'push',action:'donk带头进A',detail:'闪光清完后快速进A',key:true}
+
+    ]},
+
+  {id:'t_spirit_mir_ct',name:'绿龙 Mirage A点防守',desc:'Spirit Mirage A点CT回防战术，利用快速道具反清+交叉火力。',teamId:'spirit',teamName:'Team Spirit',teamShort:'Spirit',eventName:'BLAST Premier 2026',mapId:'mirage',side:'CT',type:'retake',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'flash',action:'CT1 A点反清闪',detail:'从楼梯弹出反清闪光',key:true},
+
+      {t:1,type:'smoke',action:'CT2 楼梯封锁烟',detail:'烟雾封锁楼梯入口',key:false},
+
+      {t:2,type:'he',action:'CT1 A内投雷',detail:'向A点深处投掷手雷',key:true},
+
+      {t:3,type:'push',action:'两人进入A点',detail:'闪光清完后交叉进A',key:true}
+
+    ]},
+
+  // ===== MOUZ =====
+
+  {id:'t_mouz_anc_a',name:'MOUZ Ancient A进攻',desc:'MOUZ Ancient A爆弹战术，利用A外烟墙和多层闪光推进。',teamId:'mouz',teamName:'MOUZ',teamShort:'MOUZ',eventName:'ESL Pro League S21',mapId:'ancient',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 A外烟',detail:'封锁A外侧CT视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 A主烟',detail:'封锁A点主入口',key:false},
+
+      {t:2.5,type:'flash',action:'T3 A内闪光',detail:'从A外弹出清A架枪位',key:true},
+
+      {t:3,type:'push',action:'3人进A',detail:'闪光清完后快速推进',key:true}
+
+    ]},
+
+  {id:'t_mouz_mir_mid',name:'MOUZ Mirage 中路控制',desc:'MOUZ Mirage中路控制战术，稳健的道具配合创造信息优势。',teamId:'mouz',teamName:'MOUZ',teamShort:'MOUZ',eventName:'IEM Dallas 2026',mapId:'mirage',side:'T',type:'default',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1窗口烟',detail:'封锁中门窗口',key:true},
+
+      {t:1,type:'smoke',action:'T2连接烟',detail:'封锁Jungle连接',key:false},
+
+      {t:2,type:'push',action:'控制中路',detail:'安全穿越中路获取信息',key:true}
+
+    ]},
+
+  // ===== Team Liquid =====
+
+  {id:'t_liquid_d2_b',name:'Liquid Dust2 B爆弹',desc:'Team Liquid Dust2 B点爆弹进攻，经典的隧道封锁配合B门清点。',teamId:'liquid',teamName:'Team Liquid',teamShort:'Liquid',eventName:'IEM Cologne 2026',mapId:'dust2',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 B隧道烟',detail:'封锁B隧道上方视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 B门烟',detail:'封锁B门CT视野',key:false},
+
+      {t:2,type:'flash',action:'T1+T3 双闪B内',detail:'两颗闪光清B点',key:true},
+
+      {t:3,type:'push',action:'全员进B',detail:'闪光清完后快速进B',key:true}
+
+    ]},
+
+  {id:'t_liquid_nuke_ct',name:'Liquid Nuke内场防守',desc:'Team Liquid Nuke CT内场防守体系，利用秘密通道和通风口道具防守。',teamId:'liquid',teamName:'Team Liquid',teamShort:'Liquid',eventName:'BLAST Premier 2026',mapId:'nuke',side:'CT',type:'default',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'CT1秘密烟',detail:'封锁秘密通道T方入口',key:true},
+
+      {t:1.5,type:'smoke',action:'CT2通风口烟',detail:'封锁通风口视野',key:false},
+
+      {t:3,type:'he',action:'CT1 内场投雷',detail:'T方突破时投掷手雷',key:true}
+
+    ]},
+
+  // ===== Cloud9 =====
+
+  {id:'t_c9_mir_b',name:'C9 Mirage B慢攻',desc:'Cloud9 Mirage B慢攻战术，利用道具消耗CT资源后逐步推进B点。',teamId:'c9',teamName:'Cloud9',teamShort:'C9',eventName:'ESL Pro League S21',mapId:'mirage',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 B窗口烟',detail:'封锁B窗口CT视野',key:true},
+
+      {t:2,type:'fire',action:'T2 B外火',detail:'燃烧弹消耗Van位CT',key:false},
+
+      {t:3,type:'flash',action:'T3 B门闪光',detail:'从B门弹出清B',key:true},
+
+      {t:4,type:'smoke',action:'T1 通风口烟',detail:'封锁通风口CT视野',key:false},
+
+      {t:5,type:'push',action:'进B点',detail:'道具消耗后进入B点',key:true}
+
+    ]},
+
+  {id:'t_c9_anb_mid',name:'C9 Anubis 中路控制',desc:'Cloud9 Anubis中路控制战术，利用水道道具创造中路信息优势。',teamId:'c9',teamName:'Cloud9',teamShort:'C9',eventName:'IEM Katowice 2026',mapId:'anubis',side:'T',type:'default',difficulty:'intermediate',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1水道烟',detail:'封锁中路水道',key:true},
+
+      {t:1,type:'flash',action:'T2 中路闪光',detail:'中路弹出闪光获取信息',key:true},
+
+      {t:2,type:'push',action:'控制中路',detail:'建立中路控制权',key:true}
+
+    ]},
+
+  // ===== HEROIC =====
+
+  {id:'t_heroic_inf_ct',name:'HEROIC Inferno CT回防',desc:'HEROIC Inferno A点CT回防战术，精准的道具使用配合交叉火力。',teamId:'heroic',teamName:'HEROIC',teamShort:'HEROIC',eventName:'BLAST World Final 2026',mapId:'inferno',side:'CT',type:'retake',difficulty:'advanced',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'flash',action:'CT1 A外反清闪',detail:'从A小弹出反清闪光',key:true},
+
+      {t:1,type:'smoke',action:'CT2 Banana烟',detail:'封锁Banana口阻止T增援',key:false},
+
+      {t:2,type:'he',action:'CT3 A内投雷',detail:'向A点深处投雷',key:true},
+
+      {t:3,type:'flash',action:'CT1 第二波闪光',detail:'再次闪光清A',key:false},
+
+      {t:4,type:'push',action:'交叉进A',detail:'两个方向同时进入A点',key:true}
+
+    ]},
+
+  {id:'t_heroic_mir_b',name:'HEROIC Mirage B进攻',desc:'HEROIC Mirage B段进攻，道具配合缜密，稳扎稳打。',teamId:'heroic',teamName:'HEROIC',teamShort:'HEROIC',eventName:'IEM Dallas 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 B窗口烟',detail:'封锁B窗口',key:true},
+
+      {t:1,type:'smoke',action:'T2 通风口烟',detail:'封锁通风口',key:false},
+
+      {t:2,type:'flash',action:'T1+T3 双闪B内',detail:'两颗闪光弹清B',key:true},
+
+      {t:3,type:'fire',action:'T4 B外补火',detail:'向B外补火逼退CT',key:false},
+
+      {t:4,type:'push',action:'全员进B',detail:'清完后快速进B',key:true}
+
+    ]},
+
+  // ===== OG =====
+
+  {id:'t_og_anc_ct',name:'OG Ancient CT防守',desc:'OG Ancient A点CT防守，利用B入口烟和时间差创造优势。',teamId:'og',teamName:'OG',teamShort:'OG',eventName:'BLAST Premier 2026',mapId:'ancient',side:'CT',type:'default',difficulty:'beginner',isPro:true,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'CT1 B入口烟',detail:'封锁B入口通道',key:true},
+
+      {t:1,type:'flash',action:'CT1 A外闪光',detail:'A外被推时弹出闪光',key:true},
+
+      {t:2,type:'push',action:'建立A点防线',detail:'配合队友形成交叉火力',key:true}
+
+    ]},
+
+  // ===== NIP =====
+
+  {id:'t_nip_mir_a',name:'NIP Mirage A进攻',desc:'NIP Mirage经典A进攻，老牌战队传承的道具配合战术。',teamId:'nip',teamName:'NIP',teamShort:'NIP',eventName:'IEM Cologne 2026',mapId:'mirage',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1窗口烟',detail:'封锁中门窗口',key:true},
+
+      {t:1,type:'smoke',action:'T2连接烟',detail:'封锁Jungle',key:false},
+
+      {t:2,type:'flash',action:'T3 A内闪光',detail:'从Jungle弹出清A',key:true},
+
+      {t:3,type:'push',action:'进A点',detail:'闪光清完后进A',key:true}
+
+    ]},
+
+  // ===== ENCE =====
+
+  {id:'t_ence_d2_a',name:'ENCE Dust2 A进攻',desc:'ENCE Dust2 A爆弹战术，利用精准的中门控制配合A点进攻。',teamId:'ence',teamName:'ENCE',teamShort:'ENCE',eventName:'ESL Pro League S21',mapId:'dust2',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1中门烟',detail:'封锁中门CT视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 A小烟',detail:'封锁A小入口',key:false},
+
+      {t:2,type:'flash',action:'T1+T3 A大双闪',detail:'两颗闪光弹清A大',key:true},
+
+      {t:3,type:'push',action:'3人进A大',detail:'清完后从A大推进',key:true}
+
+    ]},
+
+  // ===== Complexity =====
+
+  {id:'t_col_over_a',name:'COL Overpass A进攻',desc:'Complexity Overpass A进攻战术，利用A长烟和厕所烟创造推进空间。',teamId:'complexity',teamName:'Complexity',teamShort:'COL',eventName:'IEM Dallas 2026',mapId:'overpass',side:'T',type:'execute',difficulty:'intermediate',isPro:true,playerCount:4,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 A长烟',detail:'封锁A长CT视野',key:true},
+
+      {t:1,type:'smoke',action:'T2 厕所烟',detail:'封锁厕所窗口',key:false},
+
+      {t:2,type:'flash',action:'T3 A内闪光',detail:'从A长弹出闪光清A',key:true},
+
+      {t:3,type:'push',action:'3人进A',detail:'快速推进A点',key:true}
+
+    ]},
+
+  // ===== 基础战术 =====
+
+  {id:'t_base_mir_mid',name:'基础中路控制',desc:'适用于5人天梯的中路控制战术，利用烟雾和闪光弹争夺中路控制权。',teamId:null,teamName:'基础战术',teamShort:'',eventName:null,mapId:'mirage',side:'T',type:'execute',difficulty:'beginner',isPro:false,playerCount:3,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'窗口烟雾弹',detail:'封锁中路窗口CT视野',key:true},
+
+      {t:1,type:'smoke',action:'连接烟雾弹',detail:'封锁Jungle连接通道',key:false},
+
+      {t:2,type:'push',action:'控制中路',detail:'安全穿过中路获得信息优势',key:true}
+
+    ]},
+
+  {id:'t_base_d2_b',name:'基础Rush B',desc:'5人天梯经典Rush B战术，简单高效，新手必学。',teamId:null,teamName:'基础战术',teamShort:'',eventName:null,mapId:'dust2',side:'T',type:'execute',difficulty:'beginner',isPro:false,playerCount:5,
+
+    steps:[
+
+      {t:0,type:'smoke',action:'T1 B隧道烟',detail:'封锁B隧道上方视野',key:true},
+
+      {t:0.5,type:'smoke',action:'T2 B门烟',detail:'封锁B门入口',key:false},
+
+      {t:1,type:'flash',action:'T1 B门弹出闪光',detail:'从B门弹出闪光弹',key:true},
+
+      {t:2,type:'push',action:'全员Rush B',detail:'闪光爆开后全员冲入B点',key:true}
+
+    ]},
+
+  {id:'t_base_inf_ct',name:'基础A点回防',desc:'天梯中常用的Inferno A点回防战术，2人配合即可执行。',teamId:null,teamName:'基础战术',teamShort:'',eventName:null,mapId:'inferno',side:'CT',type:'retake',difficulty:'beginner',isPro:false,playerCount:2,
+
+    steps:[
+
+      {t:0,type:'flash',action:'CT1 A外反清闪',detail:'从A小弹出闪光弹',key:true},
+
+      {t:1,type:'smoke',action:'CT2 Banana烟',detail:'封锁Banana防止T增援',key:false},
+
+      {t:2,type:'push',action:'两人交叉进A',detail:'闪光后从两个方向同时进A',key:true}
+
+    ]},
+
+];
+
+
+
+// ===== STATE =====
+
+let currentTab = 0;
+
+let selectedMap = 'mirage';
+
+let selectedSide = 'all';
+
+let selectedType = 'all';
+
+let selectedRegion = 'all';
+
+let selectedThrow = 'all';
+
+let currentTacticSide = 'all';
+
+let currentTacticMap = 'all';
+
+let currentTacticType = 'all';
+
+let currentTacticTeam = 'all';
+
+let openDropdown = null;
+
+
+
+// ===== INIT =====
+
+async function loadData() {
+  try {
+    const res = await fetch('/api/data?t=' + Date.now());
+    const data = await res.json();
+    MAPS = data.maps;
+    UTILITIES = data.utilities;
+    TEAMS = data.teams;
+  } catch(e) {
+    console.warn('Failed to load /api/data:', e);
+    try {
+      const res2 = await fetch('./data.json?t=' + Date.now());
+      const data2 = await res2.json();
+      MAPS = data2.maps;
+      UTILITIES = data2.utilities;
+      TEAMS = data2.teams;
+    } catch(e2) {}
+  }
+}
+
+async function init() {
+
+  await loadData();
+
+  updateTime();
+
+  setInterval(updateTime, 60000);
+
+  renderTeamChips();
+
+  renderFeed();
+
+  renderTactics();
+
+  renderDiscover();
+
+  document.addEventListener('click', closeAllDropdowns);
+
+}
+
+
+
+function updateTime() {
+
+  const now = new Date();
+
+  document.getElementById('statusTime').textContent = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+
+}
+
+
+
+function switchTab(idx) {
+
+  currentTab = idx;
+
+  document.querySelectorAll('.page').forEach((p,i) => p.classList.toggle('active', i===idx));
+
+  document.querySelectorAll('.tab-item').forEach((t,i) => t.classList.toggle('active', i===idx));
+
+}
+
+
+
+// ===== DROPDOWNS =====
+
+function toggleDropdown(name) {
+
+  const menu = document.getElementById('dd'+capitalize(name)+'Menu');
+
+  const allMenus = document.querySelectorAll('.dd-menu');
+
+  const allDrops = document.querySelectorAll('.filter-dropdown');
+
+  allMenus.forEach(m => { if(m!==menu) m.classList.remove('show'); });
+
+  allDrops.forEach(d => { if(d!==menu.previousElementSibling) d.classList.remove('open'); });
+
+  const wasOpen = menu.classList.contains('show');
+
+  menu.classList.toggle('show', !wasOpen);
+
+  menu.previousElementSibling.classList.toggle('open', !wasOpen);
+
+  openDropdown = wasOpen ? null : name;
+
+  event.stopPropagation();
+
+}
+
+
+
+function closeAllDropdowns() {
+
+  document.querySelectorAll('.dd-menu').forEach(m => m.classList.remove('show'));
+
+  document.querySelectorAll('.filter-dropdown').forEach(d => d.classList.remove('open'));
+
+  openDropdown = null;
+
+}
+
+
+
+function capitalize(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+
+
+
+function updateDropdownText(id, text, icon) {
+
+  const txtEl = document.getElementById('dd'+capitalize(id)+'Text');
+
+  const iconEl = document.getElementById('dd'+capitalize(id)+'Icon');
+
+  if(txtEl) txtEl.textContent = text;
+
+  if(iconEl && icon) iconEl.textContent = icon;
+
+}
+
+
+
+// ===== FILTERS =====
+
+function selMap(map, el) {
+
+  selectedMap = map;
+
+  updateDropdownText('map', MAPS[map]?.nameCN||map, '🗺️');
+
+  highlightDDItem('map', el);
+
+  closeAllDropdowns();
+
+  renderFeed();
+
+}
+
+
+
+function selRegion(region, el) {
+
+  selectedRegion = region;
+
+  const labels = {all:'全部区域','A Site':'A区','B Site':'B区','Mid':'中路','Window':'窗口','Connector':'链接','B Short':'B短'};
+
+  updateDropdownText('region', labels[region]||region, '📍');
+
+  highlightDDItem('region', el);
+
+  closeAllDropdowns();
+
+  renderFeed();
+
+}
+
+
+
+// ===== DROPDOWN FILTER SELECTORS =====
+
+function selSide(side, el) {
+
+  selectedSide = side;
+
+  const labels = {all:'全部阵营',T:'T方',CT:'CT方'};
+
+  updateDropdownText('side', labels[side], '🛡️');
+
+  highlightDDItem('side', el);
+
+  closeAllDropdowns();
+
+  renderFeed();
+
+}
+
+
+
+function selType(type, el) {
+
+  selectedType = type;
+
+  const labels = {all:'全部道具',smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷'};
+
+  updateDropdownText('type', labels[type], '🎯');
+
+  highlightDDItem('type', el);
+
+  closeAllDropdowns();
+
+  renderFeed();
+
+}
+
+
+
+function selThrow(throwType, el) {
+
+  selectedThrow = throwType;
+
+  const labels = {all:'全部方式','跳投':'跳投','站投':'站投','跑投':'跑投','弹出':'弹出'};
+
+  updateDropdownText('throw', labels[throwType]||throwType, '🦘');
+
+  highlightDDItem('throw', el);
+
+  closeAllDropdowns();
+
+  renderFeed();
+
+}
+
+
+
+// Tactic filters
+
+function selTMap(map, el) {
+
+  currentTacticMap = map;
+
+  const text = map==='all'?'全部地图':(MAPS[map]?.nameCN||map);
+
+  updateDropdownText('tmap', text, '🗺️');
+
+  highlightDDItem('tmap', el);
+
+  closeAllDropdowns();
+
+  renderTactics();
+
+}
+
+function selTSide(side, el) {
+
+  currentTacticSide = side;
+
+  const labels = {all:'全部阵营',T:'T方',CT:'CT方'};
+
+  updateDropdownText('tside', labels[side], '🛡️');
+
+  highlightDDItem('tside', el);
+
+  closeAllDropdowns();
+
+  renderTactics();
+
+}
+
+function selTType(type, el) {
+
+  currentTacticType = type;
+
+  const labels = {all:'全部类型',execute:'爆弹进攻',retake:'回防反打',default:'默认阵型'};
+
+  updateDropdownText('ttype', labels[type], '⚡');
+
+  highlightDDItem('ttype', el);
+
+  closeAllDropdowns();
+
+  renderTactics();
+
+}
+
+
+
+function highlightDDItem(prefix, el) {
+
+  const menu = el.parentElement;
+
+  menu.querySelectorAll('.dd-item').forEach(i => i.classList.remove('selected'));
+
+  el.classList.add('selected');
+
+}
+
+
+
+// ===== FEED =====
+
+function renderFeed() {
+
+  let items = UTILITIES.filter(u => u.mapId === selectedMap);
+
+  if (selectedSide !== 'all') items = items.filter(u => u.side === selectedSide);
+
+  if (selectedType !== 'all') items = items.filter(u => u.type === selectedType);
+
+  if (selectedRegion !== 'all') items = items.filter(u => u.region === selectedRegion);
+
+  if (selectedThrow !== 'all') items = items.filter(u => u.throwType === selectedThrow);
+
+
+
+  const countEl = document.getElementById('resultCount');
+
+  countEl.textContent = `共 ${items.length} 个道具 · ${MAPS[selectedMap]?.nameCN||selectedMap}`;
+
+
+
+  const grid = document.getElementById('cardGrid');
+
+  if (!items.length) {
+
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">☁️</div><div class="title">暂无道具</div><div class="subtitle">请调整筛选条件或选择其他地图</div></div>';
+
+    return;
+
+  }
+
+  grid.innerHTML = items.map(u => renderCard(u)).join('');
+
+}
+
+
+
+function renderCard(u) {
+
+  const typeColors = {smoke:'var(--smoke-color)',flash:'var(--flash-color)',fire:'var(--fire-color)',he:'var(--he-color)',decoy:'var(--text-tertiary)'};
+
+  const typeNames = {smoke:'烟雾',flash:'闪光',fire:'燃烧',he:'手雷',decoy:'诱饵'};
+
+  const typeIcons = {smoke:'',flash:'',fire:'',he:'',decoy:''};
+
+  const diffColors = {beginner:'var(--success-green)',intermediate:'var(--warning-yellow)',advanced:'var(--error-red)'};
+
+  const diffNames = {beginner:'简',intermediate:'中',advanced:'难'};
+
+  const sideBg = {T:'rgba(240,192,64,0.12)',CT:'rgba(91,155,213,0.12)'};
+
+  const sideColors = {T:'var(--t-side)',CT:'var(--ct-side)'};
+
+  const throwIcons = {'跳投':'','站投':'','跑投':'','弹出':''};
+
+  const col = typeColors[u.type]||typeColors.decoy;
+
+  const isJumpThrow = u.throwType === '跳投';
+
+  const throwTagStyle = isJumpThrow
+
+    ? 'background:rgba(255,107,53,0.10);color:var(--brand-primary);border-color:rgba(255,107,53,0.35)'
+
+    : 'background:rgba(255,255,255,0.04);color:var(--text-tertiary);border-color:rgba(255,255,255,0.06)';
+
+  return `<div class="card" onclick="showUtilityDetail('${u.id}')">
+
+    <div class="card-img">
+
+      <img src="${u.img}" alt="${u.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='var(--bg-tertiary)'">
+
+      <div class="gradient"></div>
+
+      ${u.video ? '<div class="video-badge">▶ 视频</div>' : ''}
+
+      <div class="fav-btn"><span class="heart" onclick="event.stopPropagation();toggleFav(this)">♡</span></div>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="card-title">${u.name}</div>
+
+      <div class="card-sub">${u.from} → ${u.target}</div>
+
+      <div class="card-tags">
+
+        <span class="tag" style="background:${sideBg[u.side]};color:${sideColors[u.side]};border-color:${sideBg[u.side]}">${u.side}</span>
+
+        <span class="tag" style="background:${col}11;color:${col};border-color:${col}22">${typeNames[u.type]}</span>
+
+        <span class="tag" style="background:${diffColors[u.difficulty]}11;color:${diffColors[u.difficulty]};border-color:${diffColors[u.difficulty]}22">${diffNames[u.difficulty]}</span>
+
+        <span class="tag" style="${throwTagStyle}">${throwIcons[u.throwType]||''}${u.throwType}</span>
+
+      </div>
+
+    </div>
+
+  </div>`;
+
+}
+
+
+
+let favCount = 12;
+
+const FAVORITES = new Set();
+
+function toggleFav(arg, el) {
+
+  // Detail page: toggleFav(id, el); Card: toggleFav(el)
+
+  if (typeof arg === 'string') {
+
+    // Detail page - toggle by id
+
+    if (FAVORITES.has(arg)) { FAVORITES.delete(arg); el.classList.remove('active'); el.textContent = '♡'; }
+
+    else { FAVORITES.add(arg); el.classList.add('active'); el.textContent = '♥'; }
+
+  } else {
+
+    // Card page - toggle class
+
+    el = arg;
+
+    const liked = el.classList.toggle('liked');
+
+    el.textContent = liked ? '♥' : '♡';
+
+    favCount += liked ? 1 : -1;
+
+    const cnt = document.getElementById('favCount');
+
+    if(cnt) cnt.textContent = favCount;
+
+  }
+
+}
+
+
+
+// ===== TEAM CHIPS =====
+
+function renderTeamChips() {
+
+  const container = document.getElementById('teamChips');
+
+  container.innerHTML = TEAMS.map(t => {
+
+    const isActive = currentTacticTeam === t.id;
+
+    const logoContent = t.id === 'all' ? '🎯' : (t.logo || t.short[0]);
+
+    return `<div class="team-chip ${isActive?'active':''}" onclick="selectTeam('${t.id}', this)" data-team="${t.id}">
+
+      <div class="chip-logo">${logoContent}</div>
+
+      <span>${t.cnName || t.name}</span>
+
+    </div>`;
+
+  }).join('');
+
+}
+
+
+
+function selectTeam(teamId, el) {
+
+  currentTacticTeam = teamId;
+
+  document.querySelectorAll('.team-chip').forEach(c => c.classList.remove('active'));
+
+  el.classList.add('active');
+
+  // Auto scroll the active chip into view
+
+  el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+  renderTactics();
+
+}
+
+
+
+// ===== TACTICS =====
+
+function renderTactics() {
+
+  let items = TACTICS;
+
+  // Team filter
+
+  if (currentTacticTeam !== 'all') {
+
+    if (currentTacticTeam === '_base') {
+
+      items = items.filter(t => !t.teamId);
+
+    } else {
+
+      items = items.filter(t => t.teamId === currentTacticTeam);
+
+    }
+
+  }
+
+  if (currentTacticSide !== 'all') items = items.filter(t => t.side === currentTacticSide);
+
+  if (currentTacticMap !== 'all') items = items.filter(t => t.mapId === currentTacticMap);
+
+  if (currentTacticType !== 'all') items = items.filter(t => t.type === currentTacticType);
+
+
+
+  // Update count
+
+  const countEl = document.getElementById('teamTacticsCount');
+
+  if (countEl) {
+
+    const teamLabel = currentTacticTeam === 'all' ? '全部战队' :
+
+      TEAMS.find(t => t.id === currentTacticTeam)?.cnName || currentTacticTeam;
+
+    countEl.textContent = `${teamLabel} · 共 ${items.length} 个战术`;
+
+  }
+
+
+
+  const grouped = {};
+
+  items.forEach(t => {
+
+    const key = t.teamId || '_base';
+
+    if (!grouped[key]) grouped[key] = {team:t.teamName,short:t.teamShort,tactics:[]};
+
+    grouped[key].tactics.push(t);
+
+  });
+
+  const c = document.getElementById('tacticContent');
+
+  c.innerHTML = Object.values(grouped).map(g => {
+
+    const teamCards = g.tactics.map(t => {
+
+      const sideColors = {T:'var(--t-side)',CT:'var(--ct-side)'};
+
+      const sideNames = {T:'T方',CT:'CT方'};
+
+      const typeNames = {execute:'爆弹进攻',retake:'回防反打',default:'默认阵型',antiEco:'ECO反击'};
+
+      return `<div class="tactic-card" onclick="showTacticDetail('${t.id}')">
+
+        <div class="card-img">
+
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,${sideColors[t.side]}15,${sideColors[t.side]}08);display:flex;align-items:center;justify-content:center">
+
+            <span style="font-size:48px;opacity:0.3">🛡️</span>
+
+          </div>
+
+          <div class="gradient"></div>
+
+          ${t.isPro?'<div class="pro-badge">PRO</div>':''}
+
+          ${t.eventName?`<div style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.7);color:var(--text-secondary);font-size:11px;padding:3px 8px;border-radius:10px">${t.eventName}</div>`:''}
+
+        </div>
+
+        <div class="card-body">
+
+          <div class="card-title">${t.name}</div>
+
+          <div class="card-desc">${t.desc}</div>
+
+          <div class="card-tags">
+
+            <span class="tag" style="background:${sideColors[t.side]}22;color:${sideColors[t.side]}">${sideNames[t.side]}</span>
+
+            <span class="tag" style="background:var(--brand-secondary)22;color:var(--brand-secondary)">⚡ ${typeNames[t.type]}</span>
+
+            <span class="tag" style="background:var(--text-secondary)22;color:var(--text-secondary)">👥${t.playerCount}人</span>
+
+            <span style="margin-left:auto;font-size:11px;color:var(--text-tertiary)">${t.steps.length}步</span>
+
+          </div>
+
+        </div>
+
+      </div>`;
+
+    }).join('');
+
+    return `<div class="team-header"><div class="team-logo">${g.short?g.short[0]:'📋'}</div><div class="team-name">${g.team}</div></div>${teamCards}`;
+
+  }).join('');
+
+}
+
+
+
+// ===== DISCOVER / COMMUNITY =====
+
+const COMMUNITY_USERS = [
+
+  {id:'u1',name:'烟魔小明',avatar:'🔥',badge:'creator',rank:'Faceit Lv9',totalLikes:3842,totalPosts:28},
+
+  {id:'u2',name:'闪光大师',avatar:'⚡',badge:'pro',rank:'Faceit Lv10',totalLikes:5621,totalPosts:45},
+
+  {id:'u3',name:'RushB_King',avatar:'👑',badge:'creator',rank:'Supreme',totalLikes:2190,totalPosts:15},
+
+  {id:'u4',name:'A小王子',avatar:'🏰',badge:null,rank:'Global',totalLikes:1567,totalPosts:9},
+
+  {id:'u5',name:'燃烧弹教父',avatar:'🔥',badge:'creator',rank:'Faceit Lv8',totalLikes:4230,totalPosts:36},
+
+  {id:'u6',name:'CrazyFlash',avatar:'💥',badge:'pro',rank:'Faceit Lv10',totalLikes:7893,totalPosts:67},
+
+  {id:'u7',name:'职业解说小张',avatar:'🎙️',badge:'pro',rank:'解说',totalLikes:12450,totalPosts:89},
+
+  {id:'u8',name:'道具实验室',avatar:'🔬',badge:'creator',rank:'Faceit Lv9',totalLikes:3210,totalPosts:22},
+
+  {id:'u9',name:'B点守护者',avatar:'🛡️',badge:null,rank:'Global',totalLikes:890,totalPosts:6},
+
+  {id:'u10',name:'中路控王',avatar:'🛤️',badge:null,rank:'Supreme',totalLikes:1230,totalPosts:11},
+
+];
+
+
+
+const COMMUNITY_POSTS = [
+
+  {id:'cp1',userId:'u2',title:'',desc:'分享一个超实用的Dust2 A门封烟技巧，从这个角度跳投几乎100%成功，试了几十局都不失误！比cs2util上那些点位好用多了',map:'dust2',mapCN:'炙热沙城二',type:'smoke',region:'A Site',side:'T',img:'https://assets.cs2util.com/mirage/smoke/stairs/stairs-smoke-from-back-alley-cover.webp',likes:328,liked:false,comments:[{userId:'u3',text:'这个点位确实稳，已经用在天梯了',time:'2小时前'},{userId:'u5',text:'比标准点位好扔多了，收藏了',time:'1小时前'}],time:'3小时前'},
+
+  {id:'cp2',userId:'u7',title:'',desc:'【职业赛场分析】NaVi在Major上这个Mirage A爆弹时序，s1mple的窗口烟时机完美到毫秒级别。我慢放分析了每一帧，分享给大家',map:'mirage',mapCN:'荒漠迷城',type:'tactic',region:'A Site',side:'T',img:'https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn-cover.webp',likes:1247,liked:false,comments:[{userId:'u2',text:'s1mple真的是道具天花板',time:'5小时前'},{userId:'u1',text:'终于有人详细分析了，已学',time:'3小时前'},{userId:'u10',text:'这个时机确实关键，差0.5秒就被翻了',time:'2小时前'}],time:'6小时前'},
+
+  {id:'cp3',userId:'u5',title:'',desc:'自创的Mirage B外火+闪光组合技！一颗火逼退Van位CT，同时弹出闪光清B1，实测5E完美天梯胜率提升20%',map:'mirage',mapCN:'荒漠迷城',type:'fire',region:'B Site',side:'T',img:'https://assets.cs2util.com/mirage/smoke/b-site/b2-defense-smoke-cover.webp',likes:562,liked:false,comments:[{userId:'u9',text:'B点玩家感谢！终于不用每次都被烧了',time:'8小时前'}],time:'12小时前'},
+
+  {id:'cp4',userId:'u1',title:'',desc:'新手友好的5个必学Mirage烟雾弹！从简单到困难排列，每个只要练10分钟就能在实战中用出来',map:'mirage',mapCN:'荒漠迷城',type:'smoke',region:'Window',side:'T',img:'https://assets.cs2util.com/mirage/smoke/window/window-smoke-from-t-spawn-trash-can-cover.webp',likes:891,liked:false,comments:[{userId:'u4',text:'刚好在学烟雾弹，太及时了',time:'1天前'},{userId:'u10',text:'第一个点位我练了5分钟就会了',time:'20小时前'}],time:'1天前'},
+
+  {id:'cp5',userId:'u3',title:'',desc:'这个A小道反清闪光我自己琢磨了两天才找到这个完美角度，能同时闪到A坡和A平台两个位置！',map:'inferno',mapCN:'炼狱小镇',type:'flash',region:'A Site',side:'CT',img:'https://assets.cs2util.com/mirage/flash/aSite/under-balcony-flash-from-palace-cover.webp',likes:445,liked:false,comments:[{userId:'u6',text:' Inferno的A小确实是闪光弹的天下',time:'1天前'}],time:'1天前'},
+
+  {id:'cp6',userId:'u6',title:'',desc:'【高阶教学】Inferno CT方3人完美回防体系，我在Faceit Lv10局里用这套战术赢了无数回合。关键是配合时机',map:'inferno',mapCN:'炼狱小镇',type:'tactic',region:'A Site',side:'CT',img:'https://assets.cs2util.com/mirage/smoke/a-site/ct-smoke-from-a-ramp-cover.webp',likes:2341,liked:false,comments:[{userId:'u7',text:'分析得很到位，职业级水平',time:'2天前'},{userId:'u2',text:'已经在群里推广了这套',time:'1天前'}],time:'2天前'},
+
+];
+
+
+
+let currentCommunityTab = 'feed';
+
+
+
+function renderDiscover() {
+
+  renderCommunityFeed();
+
+  renderLeaderboard();
+
+  renderHotContent();
+
+}
+
+
+
+function switchCommunityTab(tab) {
+
+  currentCommunityTab = tab;
+
+  document.querySelectorAll('.community-tab').forEach(t => t.classList.remove('active'));
+
+  document.getElementById('ctab_'+tab).classList.add('active');
+
+  document.getElementById('communityContent').style.display = tab==='feed'?'block':'none';
+
+  document.getElementById('rankContent').style.display = tab==='rank'?'block':'none';
+
+  document.getElementById('hotContent').style.display = tab==='hot'?'block':'none';
+
+}
+
+
+
+function getUserById(id) { return COMMUNITY_USERS.find(u=>u.id===id); }
+
+
+
+function renderCommunityFeed() {
+
+  const feed = document.getElementById('communityFeed');
+
+  feed.innerHTML = COMMUNITY_POSTS.map(p => {
+
+    const user = getUserById(p.userId);
+
+    const typeColors = {smoke:'var(--smoke-color)',flash:'var(--flash-color)',fire:'var(--fire-color)',he:'var(--he-color)',tactic:'var(--brand-secondary)'};
+
+    const typeNames = {smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷',tactic:'战术分析'};
+
+    const typeIcons = {smoke:'💨',flash:'✨',fire:'🔥',he:'💥',tactic:'🛡️'};
+
+    const sideColors = {T:'var(--t-side)',CT:'var(--ct-side)'};
+
+    const sideNames = {T:'T方',CT:'CT方'};
+
+    const badgeHtml = user.badge==='creator'?'<span class="community-badge creator">创作者</span>':user.badge==='pro'?'<span class="community-badge pro">PRO</span>':'';
+
+    return `<div class="community-feed-item">
+
+      <div class="community-header">
+
+        <div class="community-avatar" style="background:var(--bg-tertiary)">${user.avatar}</div>
+
+        <div class="community-user-info">
+
+          <div style="display:flex;align-items:center;gap:6px">${user.name} ${badgeHtml}</div>
+
+          <div class="community-user-meta">${user.rank} · ${p.time}</div>
+
+        </div>
+
+      </div>
+
+      <div class="community-desc">${p.desc}</div>
+
+      <div class="community-video-wrap" onclick="showCommunityPost('${p.id}')">
+
+        <img src="${p.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+
+        <div class="play-overlay"><div class="play-circle">▶</div></div>
+
+      </div>
+
+      <div class="community-tags">
+
+        <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">🗺️ ${p.mapCN}</span>
+
+        <span class="tag" style="background:${typeColors[p.type]}22;color:${typeColors[p.type]}">${typeIcons[p.type]} ${typeNames[p.type]}</span>
+
+        <span class="tag" style="background:${sideColors[p.side]}22;color:${sideColors[p.side]}">${sideNames[p.side]}</span>
+
+        <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">📍 ${p.region}</span>
+
+      </div>
+
+      <div class="community-actions">
+
+        <div class="community-action ${p.liked?'liked':''}" onclick="togglePostLike(this,'${p.id}')">
+
+          <span class="action-icon">${p.liked?'❤️':'🤍'}</span>
+
+          <span class="like-count">${p.likes}</span>
+
+        </div>
+
+        <div class="community-action" onclick="showCommunityPost('${p.id}')">
+
+          <span class="action-icon">💬</span>
+
+          <span>${p.comments.length}</span>
+
+        </div>
+
+        <div class="community-action" onclick="showToast('已分享到剪贴板')">
+
+          <span class="action-icon">🔗</span>
+
+          <span>分享</span>
+
+        </div>
+
+        <div style="margin-left:auto" class="community-action" onclick="toggleBookmark(this)">
+
+          <span class="action-icon">🔖</span>
+
+        </div>
+
+      </div>
+
+      ${p.comments.length ? `<div class="comment-preview">
+
+        <div class="comment-item">
+
+          <div class="comment-avatar">${getUserById(p.comments[0].userId)?.avatar||'👤'}</div>
+
+          <div class="comment-body">
+
+            <span class="comment-user">${getUserById(p.comments[0].userId)?.name||'匿名'}</span>
+
+            <div class="comment-text">${p.comments[0].text}</div>
+
+            <div class="comment-time">${p.comments[0].time}</div>
+
+          </div>
+
+        </div>
+
+        ${p.comments.length>1?`<div style="padding:4px 14px 8px;font-size:12px;color:var(--text-tertiary);cursor:pointer" onclick="showCommunityPost('${p.id}')">查看全部 ${p.comments.length} 条评论 ›</div>`:''}
+
+      </div>` : ''}
+
+    </div>`;
+
+  }).join('');
+
+}
+
+
+
+function togglePostLike(el, postId) {
+
+  const post = COMMUNITY_POSTS.find(p=>p.id===postId);
+
+  if (!post) return;
+
+  post.liked = !post.liked;
+
+  post.likes += post.liked ? 1 : -1;
+
+  el.classList.toggle('liked', post.liked);
+
+  el.querySelector('.action-icon').textContent = post.liked ? '❤️' : '🤍';
+
+  el.querySelector('.like-count').textContent = post.likes;
+
+}
+
+
+
+function toggleBookmark(el) {
+
+  el.querySelector('.action-icon').textContent = el.querySelector('.action-icon').textContent === '🔖' ? '✅' : '🔖';
+
+  showToast(el.querySelector('.action-icon').textContent === '✅' ? '已收藏' : '已取消收藏');
+
+}
+
+
+
+function renderLeaderboard() {
+
+  const sorted = [...COMMUNITY_USERS].sort((a,b)=>b.totalLikes-a.totalLikes);
+
+  const rankClasses = ['gold','silver','bronze'];
+
+  document.getElementById('rankContent').innerHTML = `
+
+    <div style="padding:14px var(--h-padding) 8px;font-size:17px;font-weight:700">🏆 创作者排行榜</div>
+
+    <div style="padding:0 var(--h-padding) 8px;font-size:12px;color:var(--text-tertiary)">本月最受欢迎的道具创作者</div>
+
+    <div class="leaderboard">
+
+      ${sorted.map((u,i) => `<div class="lb-row" onclick="showCreatorProfile('${u.id}')">
+
+        <div class="lb-rank ${rankClasses[i]||''}">${i<3?['🥇','🥈','🥉'][i]:(i+1)}</div>
+
+        <div class="lb-avatar" style="background:var(--bg-tertiary)">${u.avatar}</div>
+
+        <div class="lb-info">
+
+          <div class="lb-name">${u.name} ${u.badge==='pro'?'<span class="community-badge pro" style="font-size:9px">PRO</span>':''}</div>
+
+          <div class="lb-sub">${u.rank} · ${u.totalPosts}个作品</div>
+
+        </div>
+
+        <div class="lb-stat">
+
+          <div class="lb-likes">👍 ${u.totalLikes.toLocaleString()}</div>
+
+          <div class="lb-label">本月获赞</div>
+
+        </div>
+
+      </div>`).join('')}
+
+    </div>
+
+    <div style="padding:14px var(--h-padding) 8px;font-size:17px;font-weight:700">📈 本周热门道具</div>
+
+    <div class="leaderboard">
+
+      ${COMMUNITY_POSTS.sort((a,b)=>b.likes-a.likes).slice(0,5).map((p,i) => {
+
+        const user = getUserById(p.userId);
+
+        const typeNames = {smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷',tactic:'战术'};
+
+        return `<div class="lb-row" onclick="showCommunityPost('${p.id}')">
+
+          <div class="lb-rank" style="color:var(--brand-primary);font-size:14px">${i+1}</div>
+
+          <div style="width:48px;height:32px;border-radius:6px;overflow:hidden;flex-shrink:0">
+
+            <img src="${p.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.background='var(--bg-tertiary)'">
+
+          </div>
+
+          <div class="lb-info">
+
+            <div class="lb-name" style="font-size:13px">${p.desc.slice(0,20)}...</div>
+
+            <div class="lb-sub">${user?.name||'匿名'} · ${p.mapCN} · ${typeNames[p.type]}</div>
+
+          </div>
+
+          <div class="lb-stat">
+
+            <div class="lb-likes">❤️ ${p.likes}</div>
+
+          </div>
+
+        </div>`;
+
+      }).join('')}
+
+    </div>`;
+
+}
+
+
+
+function renderHotContent() {
+
+  const typeColors = {smoke:'var(--smoke-color)',flash:'var(--flash-color)',fire:'var(--fire-color)',he:'var(--he-color)',tactic:'var(--brand-secondary)'};
+
+  const typeNames = {smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷',tactic:'战术分析'};
+
+  const typeIcons = {smoke:'💨',flash:'✨',fire:'🔥',he:'💥',tactic:'🛡️'};
+
+  const hotItems = [...COMMUNITY_POSTS.sort((a,b)=>b.likes-a.likes)];
+
+  document.getElementById('hotContent').innerHTML = `
+
+    <div style="padding:14px var(--h-padding) 8px;font-size:17px;font-weight:700">🔥 热门道具教学</div>
+
+    <div class="card-grid">
+
+      ${hotItems.map(p => {
+
+        const user = getUserById(p.userId);
+
+        return `<div class="card" onclick="showCommunityPost('${p.id}')">
+
+          <div class="card-img">
+
+            <img src="${p.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+
+            <div class="gradient"></div>
+
+            ${p.video ? '<div class="video-badge">▶ 视频</div>' : ''}
+
+          </div>
+
+          <div class="card-body">
+
+            <div class="card-title">${p.desc.slice(0,24)}...</div>
+
+            <div class="card-sub">${user?.name||'匿名'} · ❤️ ${p.likes}</div>
+
+            <div class="card-tags">
+
+              <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">🗺️ ${p.mapCN}</span>
+
+              <span class="tag" style="background:${typeColors[p.type]}22;color:${typeColors[p.type]}">${typeIcons[p.type]} ${typeNames[p.type]}</span>
+
+            </div>
+
+          </div>
+
+        </div>`;
+
+      }).join('')}
+
+    </div>`;
+
+}
+
+
+
+function showCommunityPost(id) {
+
+  const p = COMMUNITY_POSTS.find(x=>x.id===id);
+
+  if (!p) return;
+
+  const user = getUserById(p.userId);
+
+  const badgeHtml = user.badge==='creator'?'<span class="community-badge creator">创作者</span>':user.badge==='pro'?'<span class="community-badge pro">PRO</span>':'';
+
+  const allComments = p.comments.map(c => {
+
+    const cu = getUserById(c.userId);
+
+    return `<div class="comment-item" style="padding:6px 0">
+
+      <div class="comment-avatar">${cu?.avatar||'👤'}</div>
+
+      <div class="comment-body">
+
+        <span class="comment-user">${cu?.name||'匿名'} ${cu?.badge==='pro'?'<span class="community-badge pro" style="font-size:9px">PRO</span>':''}</span>
+
+        <div class="comment-text">${c.text}</div>
+
+        <div class="comment-time">${c.time} · 👍 3</div>
+
+      </div>
+
+    </div>`;
+
+  }).join('');
+
+  
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div class="community-header" style="padding:0 0 10px">
+
+      <div class="community-avatar" style="background:var(--bg-tertiary);width:40px;height:40px;font-size:18px">${user.avatar}</div>
+
+      <div class="community-user-info">
+
+        <div style="display:flex;align-items:center;gap:6px">${user.name} ${badgeHtml}</div>
+
+        <div class="community-user-meta">${user.rank} · ${p.time} · 👍 ${p.likes}</div>
+
+      </div>
+
+    </div>
+
+    <div style="font-size:14px;line-height:1.6;margin-bottom:12px">${p.desc}</div>
+
+    <div class="community-video-wrap" style="border-radius:12px;margin-bottom:12px">
+
+      <img src="${p.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+
+      <div class="play-overlay"><div class="play-circle" style="width:56px;height:56px;font-size:22px">▶</div></div>
+
+    </div>
+
+    <div class="community-tags" style="padding:0 0 12px">
+
+      <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">🗺️ ${p.mapCN}</span>
+
+      <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">📍 ${p.region}</span>
+
+    </div>
+
+    <div style="display:flex;align-items:center;gap:20px;padding:8px 0;border-top:1px solid var(--bg-tertiary);border-bottom:1px solid var(--bg-tertiary)">
+
+      <div class="community-action ${p.liked?'liked':''}" onclick="togglePostLike(this,'${p.id}')" style="font-size:15px">
+
+        <span class="action-icon">${p.liked?'❤️':'🤍'}</span><span class="like-count">${p.likes}</span>
+
+      </div>
+
+      <div class="community-action" style="font-size:15px"><span class="action-icon">💬</span> ${p.comments.length}</div>
+
+      <div class="community-action" style="font-size:15px" onclick="showToast('已分享')"><span class="action-icon">🔗</span> 分享</div>
+
+    </div>
+
+    <div style="padding:12px 0 4px;font-size:15px;font-weight:600">评论 (${p.comments.length})</div>
+
+    ${allComments}
+
+    <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+
+      <div style="flex:1;background:var(--bg-tertiary);border-radius:20px;padding:10px 14px;font-size:14px;color:var(--text-tertiary)">说点什么...</div>
+
+      <div style="width:36px;height:36px;border-radius:50%;background:var(--brand-primary);display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="showToast('评论功能App Store上架后可用')">➤</div>
+
+    </div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function showCreatorProfile(userId) {
+
+  const u = COMMUNITY_USERS.find(x=>x.id===userId);
+
+  if (!u) return;
+
+  const userPosts = COMMUNITY_POSTS.filter(p=>p.userId===userId);
+
+  const badgeHtml = u.badge==='creator'?'<span class="community-badge creator">创作者</span>':u.badge==='pro'?'<span class="community-badge pro">PRO</span>':'';
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div style="text-align:center;padding:20px 0">
+
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-tertiary);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 10px">${u.avatar}</div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px">
+
+        <span style="font-size:18px;font-weight:700">${u.name}</span> ${badgeHtml}
+
+      </div>
+
+      <div style="font-size:13px;color:var(--text-secondary)">${u.rank}</div>
+
+      <div style="display:flex;justify-content:center;gap:32px;margin-top:16px">
+
+        <div style="text-align:center"><div style="font-size:20px;font-weight:700;color:var(--brand-primary)">${u.totalPosts}</div><div style="font-size:11px;color:var(--text-tertiary)">作品</div></div>
+
+        <div style="text-align:center"><div style="font-size:20px;font-weight:700;color:var(--error-red)">${u.totalLikes.toLocaleString()}</div><div style="font-size:11px;color:var(--text-tertiary)">获赞</div></div>
+
+      </div>
+
+    </div>
+
+    <div style="margin-top:12px">
+
+      <div style="font-size:15px;font-weight:600;margin-bottom:8px">近期作品</div>
+
+      ${userPosts.length ? userPosts.map(p => `
+
+        <div style="background:var(--bg-secondary);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;gap:10px;align-items:center;cursor:pointer" onclick="showCommunityPost('${p.id}')">
+
+          <div style="width:60px;height:40px;border-radius:6px;overflow:hidden;flex-shrink:0">
+
+            <img src="${p.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.background='var(--bg-tertiary)'">
+
+          </div>
+
+          <div style="flex:1;min-width:0">
+
+            <div style="font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.desc.slice(0,30)}...</div>
+
+            <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px">❤️ ${p.likes} · 💬 ${p.comments.length} · ${p.time}</div>
+
+          </div>
+
+        </div>
+
+      `).join('') : '<div style="text-align:center;padding:20px;color:var(--text-tertiary);font-size:13px">暂无公开作品</div>'}
+
+    </div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function showUploadModal() {
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div style="text-align:center;padding:20px 0 16px">
+
+      <div style="font-size:36px;margin-bottom:8px">📹</div>
+
+      <h2 style="font-size:20px;font-weight:700">上传道具教学</h2>
+
+      <p style="font-size:13px;color:var(--text-secondary);margin-top:4px">分享你的道具投掷技巧给社区</p>
+
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:12px;padding:14px;margin-bottom:12px">
+
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text-secondary)">基本信息</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+
+        <div style="display:flex;gap:8px">
+
+          <div style="flex:1;background:var(--bg-tertiary);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text-tertiary)">🗺️ 选择地图</div>
+
+          <div style="flex:1;background:var(--bg-tertiary);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text-tertiary)">💨 道具类型</div>
+
+        </div>
+
+        <div style="display:flex;gap:8px">
+
+          <div style="flex:1;background:var(--bg-tertiary);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text-tertiary)">🛡️ 阵营 T/CT</div>
+
+          <div style="flex:1;background:var(--bg-tertiary);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text-tertiary)">📍 区域</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:12px;padding:14px;margin-bottom:12px">
+
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text-secondary)">上传视频</div>
+
+      <div style="border:2px dashed var(--bg-tertiary);border-radius:10px;padding:32px;text-align:center;cursor:pointer" onclick="showToast('视频上传功能即将开放')">
+
+        <div style="font-size:32px;margin-bottom:8px">🎬</div>
+
+        <div style="font-size:14px;color:var(--text-primary)">点击或拖拽上传视频</div>
+
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:4px">支持 MP4/MOV, 最长60秒, 最大50MB</div>
+
+      </div>
+
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:12px;padding:14px;margin-bottom:12px">
+
+      <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text-secondary)">上传截图</div>
+
+      <div style="display:flex;gap:8px">
+
+        <div style="flex:1;aspect-ratio:16/10;background:var(--bg-tertiary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer" onclick="showToast('截图上传即将开放')">🎯<br><span style="font-size:10px;color:var(--text-tertiary)">瞄点</span></div>
+
+        <div style="flex:1;aspect-ratio:16/10;background:var(--bg-tertiary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer" onclick="showToast('截图上传即将开放')">🧍<br><span style="font-size:10px;color:var(--text-tertiary)">站位</span></div>
+
+      </div>
+
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:12px;padding:14px;margin-bottom:16px">
+
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--text-secondary)">描述</div>
+
+      <div style="background:var(--bg-tertiary);border-radius:8px;padding:12px;font-size:14px;color:var(--text-tertiary);min-height:60px">分享你的投掷技巧和注意事项...</div>
+
+    </div>
+
+    <div style="width:100%;padding:14px;background:var(--brand-primary);color:#fff;font-size:16px;font-weight:700;text-align:center;border-radius:12px;cursor:pointer" onclick="showToast('上传功能将在App Store上架后开放')">发布到社区</div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function handleSearch(q) {
+
+  if (!q.trim()) { renderCommunityFeed(); switchCommunityTab('feed'); return; }
+
+  const matchedPosts = COMMUNITY_POSTS.filter(p => p.desc.includes(q) || p.mapCN.includes(q));
+
+  const feed = document.getElementById('communityFeed');
+
+  if (matchedPosts.length) {
+
+    feed.innerHTML = matchedPosts.map(p => {
+
+      const user = getUserById(p.userId);
+
+      const typeColors = {smoke:'var(--smoke-color)',flash:'var(--flash-color)',fire:'var(--fire-color)',he:'var(--he-color)',tactic:'var(--brand-secondary)'};
+
+      const typeNames = {smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷',tactic:'战术分析'};
+
+      const typeIcons = {smoke:'💨',flash:'✨',fire:'🔥',he:'💥',tactic:'🛡️'};
+
+      return `<div class="community-feed-item">
+
+        <div class="community-header">
+
+          <div class="community-avatar" style="background:var(--bg-tertiary)">${user.avatar}</div>
+
+          <div class="community-user-info">
+
+            <div style="font-size:14px;font-weight:600">${user.name}</div>
+
+            <div class="community-user-meta">${user.rank} · ${p.time}</div>
+
+          </div>
+
+        </div>
+
+        <div class="community-desc">${p.desc}</div>
+
+        <div class="community-tags"><span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">🗺️ ${p.mapCN}</span><span class="tag" style="background:${typeColors[p.type]}22;color:${typeColors[p.type]}">${typeIcons[p.type]} ${typeNames[p.type]}</span></div>
+
+        <div class="community-actions"><div class="community-action" style="font-size:13px"><span class="action-icon">🤍</span> ${p.likes}</div><div class="community-action" style="font-size:13px"><span class="action-icon">💬</span> ${p.comments.length}</div></div>
+
+      </div>`;
+
+    }).join('');
+
+    document.getElementById('communityContent').style.display='block';
+
+    document.getElementById('rankContent').style.display='none';
+
+    document.getElementById('hotContent').style.display='none';
+
+  } else {
+
+    feed.innerHTML = '<div class="empty-state"><div class="icon">🔍</div><div class="title">未找到相关内容</div><div class="subtitle">试试搜索道具名称、地图或创作者</div></div>';
+
+  }
+
+}
+
+
+
+// ===== DETAIL MODALS =====
+
+function showUtilityDetail(id) {
+
+  const u = UTILITIES.find(x => x.id===id);
+
+  if (!u) return;
+
+  const typeNames = {smoke:'烟雾弹',flash:'闪光弹',fire:'燃烧弹',he:'手雷',decoy:'诱饵弹'};
+
+  const typeColors = {smoke:'var(--smoke-color)',flash:'var(--flash-color)',fire:'var(--fire-color)',he:'var(--he-color)',decoy:'var(--brand-secondary)'};
+
+  const sideNames = {T:'T方',CT:'CT方'};
+
+  const sideColors = {T:'var(--t-side)',CT:'var(--ct-side)'};
+
+  const sideBg = {T:'rgba(240,192,64,0.12)',CT:'rgba(91,155,213,0.12)'};
+
+  const diffNames = {beginner:'简单',intermediate:'中等',advanced:'困难'};
+
+  const diffColors = {beginner:'var(--success-green)',intermediate:'var(--warning-yellow)',advanced:'var(--error-red)'};
+
+  const videoUrl = u.video || guessVideoUrl(u);
+
+  const isFav = FAVORITES.has(id);
+
+  const isJumpThrow = u.throwType === '跳投';
+
+
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div class="detail-cover" onclick="playVideo(this,'${videoUrl}','${u.img}')">
+
+      <img src="${u.img}" onerror="this.style.display='none'">
+
+      <div class="play-btn"><span>▶</span></div>
+
+    </div>
+
+    <div class="detail-header">
+
+      <div class="title-area">
+
+        <h2>${u.name}</h2>
+
+        <div class="subtitle">${u.nameEN}</div>
+
+      </div>
+
+      <div class="fav-btn ${isFav?'active':''}" onclick="toggleFav('${u.id}',this)">${isFav?'♥':'♡'}</div>
+
+    </div>
+
+    <div class="detail-tags">
+
+      <span class="tag" style="background:${sideBg[u.side]};color:${sideColors[u.side]};border-color:${sideBg[u.side]}">${u.side}</span>
+
+      <span class="tag" style="background:${typeColors[u.type]}11;color:${typeColors[u.type]};border-color:${typeColors[u.type]}22">${typeNames[u.type]||u.type}</span>
+
+      <span class="tag" style="background:${diffColors[u.difficulty]}11;color:${diffColors[u.difficulty]};border-color:${diffColors[u.difficulty]}22">${diffNames[u.difficulty]}</span>
+
+      <span class="tag" style="${isJumpThrow?'background:rgba(255,107,53,0.10);color:var(--brand-primary);border-color:rgba(255,107,53,0.35)':'background:rgba(255,255,255,0.04);color:var(--text-tertiary);border-color:rgba(255,255,255,0.06)'}">${u.throwType}</span>
+
+    </div>
+
+    <div class="detail-desc">
+
+      <span style="color:${sideColors[u.side]};font-weight:600">${sideNames[u.side]}</span>
+
+      <span style="margin:0 4px">·</span>
+
+      <span>${MAPS[u.mapId]?.nameCN||u.mapId}</span>
+
+      <span style="margin:0 4px">·</span>
+
+      <span>${u.region}</span>
+
+    </div>
+
+    <div class="detail-steps">
+
+      <div class="detail-step">
+
+        <div class="step-header"><div class="step-num">1</div><div class="step-title">准星位置</div></div>
+
+        <div class="step-img">
+
+          ${u.aimImg ? `<img src="${u.aimImg}" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=img-placeholder><span>🎯</span>暂无准星参考图</div>'">` : '<div class="img-placeholder"><span>🎯</span>暂无准星参考图</div>'}
+
+        </div>
+
+      </div>
+
+      <div class="detail-step">
+
+        <div class="step-header"><div class="step-num">2</div><div class="step-title">效果展示</div></div>
+
+        <div class="step-img">
+
+          ${u.resultImg ? `<img src="${u.resultImg}" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=img-placeholder><span>💥</span>暂无效果展示图</div>'">` : '<div class="img-placeholder"><span>💥</span>暂无效果展示图</div>'}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function guessVideoUrl(u) {
+
+  const base = 'https://assets.cs2util.com';
+
+  const map = u.mapId;
+
+  const type = u.type;
+
+  const slug = u.nameEN.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+
+  return `${base}/${map}/${type}/${slug}.mp4`;
+
+}
+
+
+
+function playVideo(container, url, poster) {
+
+  container.innerHTML = `<video src="${url}" poster="${poster}" controls autoplay style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='<div style=padding:20px;text-align:center><div style=font-size:32px>▶</div><div style=font-size:13px;color:var(--text-secondary);margin-top:8px>视频加载中...</div><div style=font-size:11px;color:var(--text-tertiary);margin-top:4px>实际App中将嵌入真实视频</div></div>'"></video>`;
+
+}
+
+
+
+function showTacticDetail(id) {
+
+  const t = TACTICS.find(x => x.id===id);
+
+  if (!t) return;
+
+  const sideColors = {T:'var(--t-side)',CT:'var(--ct-side)'};
+
+  const sideNames = {T:'T方',CT:'CT方'};
+
+  const typeNames = {execute:'爆弹进攻',retake:'回防反打',default:'默认阵型',antiEco:'ECO反击'};
+
+  const dotClasses = {smoke:'smoke',flash:'flash',fire:'fire',he:'he',push:'push'};
+
+  const dotIcons = {smoke:'💨',flash:'✨',fire:'🔥',he:'💥',push:'🏃'};
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+
+      ${t.teamId?`<div style="width:32px;height:32px;border-radius:50%;background:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">${t.teamShort[0]}</div>`:''}
+
+      <div>
+
+        <div style="font-size:16px;font-weight:700">${t.name}</div>
+
+        <div style="font-size:13px;color:var(--text-secondary)">${t.teamName}${t.eventName?' · '+t.eventName:''}</div>
+
+      </div>
+
+    </div>
+
+    <div class="card-tags" style="margin-bottom:16px">
+
+      <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">🗺️ ${MAPS[t.mapId]?.nameCN||t.mapId}</span>
+
+      <span class="tag" style="background:${sideColors[t.side]}22;color:${sideColors[t.side]}">${sideNames[t.side]}</span>
+
+      <span class="tag" style="background:var(--brand-secondary)22;color:var(--brand-secondary)">⚡ ${typeNames[t.type]}</span>
+
+      <span class="tag" style="background:var(--bg-tertiary);color:var(--text-secondary)">👥${t.playerCount}人</span>
+
+      ${t.isPro?'<span class="tag" style="background:var(--pro-gold)22;color:var(--pro-gold)">👑 PRO</span>':''}
+
+    </div>
+
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:20px">${t.desc}</p>
+
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:12px">⏱ 时序视图</h3>
+
+    <div class="timeline">
+
+      <div class="timeline-track">
+
+        ${t.steps.map((s,i) => `<div class="timeline-node">
+
+          <div class="timeline-dot ${dotClasses[s.type]}">${dotIcons[s.type]}</div>
+
+          <div class="timeline-content">
+
+            ${s.key?'<div class="timeline-badge">关键时刻</div>':''}
+
+            <div class="timeline-time">T = ${s.t.toFixed(1)}s</div>
+
+            <div class="timeline-action">${s.action}</div>
+
+            <div class="timeline-detail">${s.detail}</div>
+
+          </div>
+
+        </div>`).join('')}
+
+      </div>
+
+    </div>
+
+    <div style="margin-top:20px;padding:12px;background:var(--bg-secondary);border-radius:10px;display:flex;align-items:center;gap:8px">
+
+      <span style="font-size:16px">💡</span>
+
+      <span style="font-size:13px;color:var(--text-secondary)">总执行时长：<strong style="color:var(--brand-primary)">${Math.max(...t.steps.map(s=>s.t))+2}s</strong> | ${t.steps.length}个步骤</span>
+
+    </div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function showPaywall() {
+
+  document.getElementById('modalContent').innerHTML = `
+
+    <div style="text-align:center;padding:20px 0">
+
+      <div style="font-size:48px;margin-bottom:12px">👑</div>
+
+      <h2 style="font-size:22px;font-weight:700;color:var(--pro-gold);margin-bottom:8px">升级 Pro 会员</h2>
+
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.5">解锁全部功能，提升你的CS2竞技水平</p>
+
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:12px;overflow:hidden;margin-bottom:16px">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px">
+
+        <div style="padding:10px;background:var(--bg-tertiary);color:var(--text-secondary)">功能</div>
+
+        <div style="padding:10px;background:var(--bg-tertiary);color:var(--pro-gold);font-weight:600">Pro</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary)">地图数量</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary);color:var(--pro-gold)">全部7张</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary)">道具收藏</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary);color:var(--pro-gold)">无限</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary)">职业战术</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary);color:var(--pro-gold)">✅ 全部</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary)">时序视图</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary);color:var(--pro-gold)">✅</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary)">速查次数</div>
+
+        <div style="padding:10px;border-top:1px solid var(--bg-tertiary);color:var(--pro-gold)">无限</div>
+
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+
+      <div style="flex:1;padding:14px;background:var(--bg-tertiary);border-radius:12px;cursor:pointer;text-align:center;border:2px solid var(--bg-tertiary)" onclick="this.style.borderColor='var(--brand-primary)';this.nextElementSibling.style.borderColor='var(--bg-tertiary)'">
+
+        <div style="font-size:18px;font-weight:700;color:var(--text-primary)">¥18<span style="font-size:13px;font-weight:400;color:var(--text-secondary)">/月</span></div>
+
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px">月度订阅</div>
+
+      </div>
+
+      <div style="flex:1;padding:14px;background:var(--bg-tertiary);border-radius:12px;cursor:pointer;text-align:center;border:2px solid var(--bg-tertiary);position:relative" onclick="this.style.borderColor='var(--brand-primary)';this.previousElementSibling.style.borderColor='var(--bg-tertiary)'">
+
+        <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--pro-gold);color:#000;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px">省22%</div>
+
+        <div style="font-size:18px;font-weight:700;color:var(--text-primary)">¥168<span style="font-size:13px;font-weight:400;color:var(--text-secondary)">/年</span></div>
+
+        <div style="font-size:11px;color:var(--text-tertiary);margin-top:2px">年度订阅</div>
+
+      </div>
+
+    </div>
+
+    <div style="width:100%;padding:14px;background:var(--brand-primary);color:#fff;font-size:16px;font-weight:700;text-align:center;border-radius:12px;cursor:pointer" onclick="showToast('App Store上架后可订阅')">开始订阅</div>
+
+    <div style="text-align:center;margin-top:10px">
+
+      <a style="font-size:12px;color:var(--text-tertiary)">恢复购买</a>
+
+      <span style="margin:0 8px;color:var(--text-tertiary)">·</span>
+
+      <a style="font-size:12px;color:var(--text-tertiary)">服务条款</a>
+
+      <span style="margin:0 8px;color:var(--text-tertiary)">·</span>
+
+      <a style="font-size:12px;color:var(--text-tertiary)">隐私政策</a>
+
+    </div>
+
+  `;
+
+  openModal();
+
+}
+
+
+
+function openModal() {
+
+  document.getElementById('modalOverlay').classList.add('show');
+
+  document.getElementById('modalSheet').classList.add('show');
+
+}
+
+
+
+function closeModal() {
+
+  document.getElementById('modalOverlay').classList.remove('show');
+
+  document.getElementById('modalSheet').classList.remove('show');
+
+}
+
+
+
+function showToast(msg) {
+
+  const toast = document.createElement('div');
+
+  toast.textContent = msg;
+
+  toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--bg-secondary);color:var(--text-primary);padding:10px 20px;border-radius:10px;font-size:14px;z-index:999;border:1px solid var(--bg-tertiary);box-shadow:0 4px 20px rgba(0,0,0,0.3);transition:opacity .3s';
+
+  document.querySelector('.phone-frame').appendChild(toast);
+
+  setTimeout(() => { toast.style.opacity='0'; setTimeout(() => toast.remove(), 300); }, 2000);
+
+}
+
+
+
+init();
+
+</script>
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+}
+
+</script>
+
+</body>
+
+</html>
+

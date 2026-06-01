@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2战术大师 - 开发者后台</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg: #0D1117; --bg2: #161B22; --bg3: #21262D;
+  --border: rgba(255,255,255,0.08);
+  --text: #E6EDF3; --text2: #8B949E; --text3: #484F58;
+  --brand: #FF6B35; --brand2: #FF6B3522;
+  --green: #3FB950; --red: #F85149; --blue: #58A6FF;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+.topbar { background:var(--bg2); border-bottom:1px solid var(--border); padding:16px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+.topbar h1 { font-size:18px; font-weight:700; display:flex; align-items:center; gap:8px; }
+.topbar h1 span { color:var(--brand); }
+.topbar .actions { display:flex; gap:8px; }
+.btn { padding:8px 16px; border-radius:8px; border:none; font-size:13px; font-weight:600; cursor:pointer; transition:all .15s; }
+.btn-primary { background:var(--brand); color:#fff; }
+.btn-primary:hover { opacity:.85; }
+.btn-secondary { background:var(--bg3); color:var(--text); border:1px solid var(--border); }
+.btn-secondary:hover { border-color:var(--text3); }
+.btn-danger { background:rgba(248,81,73,0.12); color:var(--red); border:1px solid rgba(248,81,73,0.2); }
+.btn-sm { padding:5px 10px; font-size:12px; border-radius:6px; }
+
+.layout { display:flex; min-height:calc(100vh - 57px); }
+.sidebar { width:220px; background:var(--bg2); border-right:1px solid var(--border); padding:12px 0; flex-shrink:0; }
+.sidebar .item { padding:10px 20px; font-size:13px; color:var(--text2); cursor:pointer; display:flex; align-items:center; gap:8px; transition:all .15s; }
+.sidebar .item:hover { background:var(--bg3); color:var(--text); }
+.sidebar .item.active { color:var(--brand); background:var(--brand2); border-right:2px solid var(--brand); }
+.sidebar .item .count { margin-left:auto; background:var(--bg3); padding:1px 6px; border-radius:10px; font-size:11px; }
+.main { flex:1; padding:20px 24px; overflow:auto; }
+
+/* Stats */
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:16px; }
+.stat-card .label { font-size:12px; color:var(--text3); margin-bottom:4px; }
+.stat-card .value { font-size:28px; font-weight:700; }
+
+/* Table */
+.table-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.table-header h2 { font-size:16px; font-weight:700; }
+.search { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:8px 12px; color:var(--text); font-size:13px; width:280px; outline:none; }
+.search:focus { border-color:var(--brand); }
+.search::placeholder { color:var(--text3); }
+
+/* Map filter chips */
+.map-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.map-chip { padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--bg2); color:var(--text2); font-size:12px; cursor:pointer; transition:all .15s; display:flex; align-items:center; gap:6px; user-select:none; }
+.map-chip:hover { border-color:var(--text3); color:var(--text); }
+.map-chip.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+.map-chip .chip-count { background:rgba(255,255,255,0.15); padding:1px 6px; border-radius:10px; font-size:10px; font-weight:600; }
+
+/* Map section divider */
+.map-section { margin-bottom:8px; }
+.map-section-title { font-size:13px; font-weight:600; color:var(--text2); padding:12px 12px 8px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border); }
+.map-section-title .map-icon { width:20px; height:20px; border-radius:4px; object-fit:cover; }
+.map-section-title .map-count { margin-left:auto; font-size:11px; color:var(--text3); font-weight:500; }
+tr.map-section-row td { padding:0; background:transparent !important; }
+tr.map-section-row:hover td { background:transparent !important; }
+
+/* Empty state */
+.empty-state { text-align:center; padding:40px 20px; color:var(--text3); font-size:13px; }
+
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; padding:10px 12px; color:var(--text3); font-weight:500; border-bottom:1px solid var(--border); font-size:11px; text-transform:uppercase; letter-spacing:.5px; position:sticky; top:0; background:var(--bg); }
+td { padding:10px 12px; border-bottom:1px solid var(--border); }
+tr:hover td { background:rgba(255,255,255,0.02); }
+td img { width:48px; height:30px; object-fit:cover; border-radius:4px; background:var(--bg3); }
+.tag-sm { display:inline-flex; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:500; }
+.tag-sm.t-smoke { background:rgba(78,205,196,0.12); color:#4ECDC4; }
+.tag-sm.t-flash { background:rgba(255,195,18,0.12); color:#FFC312; }
+.tag-sm.t-fire { background:rgba(255,99,71,0.12); color:#FF6347; }
+.tag-sm.t-he { background:rgba(200,200,200,0.12); color:#C8C8C8; }
+.tag-sm.t-decoy { background:rgba(160,120,255,0.12); color:#A078FF; }
+.tag-sm.side-T { background:rgba(240,192,64,0.12); color:#F0C040; }
+.tag-sm.side-CT { background:rgba(91,155,213,0.12); color:#5B9BD5; }
+.diff-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:4px; }
+.video-tag { display:inline-flex; align-items:center; gap:3px; font-size:11px; }
+.video-tag.has { color:var(--green); }
+.video-tag.empty { color:var(--text3); }
+
+.actions-cell { display:flex; gap:4px; }
+
+/* Editor Modal */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:200; display:none; align-items:center; justify-content:center; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--bg2); border:1px solid var(--border); border-radius:16px; width:640px; max-height:85vh; overflow-y:auto; box-shadow:0 24px 80px rgba(0,0,0,0.5); }
+.modal::-webkit-scrollbar { width:6px; }
+.modal::-webkit-scrollbar-thumb { background:var(--bg3); border-radius:3px; }
+.modal-head { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--bg2); border-radius:16px 16px 0 0; z-index:1; }
+.modal-head h2 { font-size:16px; font-weight:700; }
+.modal-close { width:32px; height:32px; border-radius:8px; background:var(--bg3); border:none; color:var(--text2); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.modal-body { padding:20px; }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:500; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; background:var(--bg); border:1px solid var(--border); border-radius:8px;
+  padding:10px 12px; color:var(--text); font-size:13px; outline:none; font-family:inherit;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--brand); }
+.form-group textarea { resize:vertical; min-height:60px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.form-row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+
+/* Steps editor */
+.steps-editor { border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.step-row { display:grid; grid-template-columns:28px 1fr 1fr 80px 32px; gap:8px; padding:10px 12px; align-items:center; border-bottom:1px solid var(--border); }
+.step-row:last-child { border-bottom:none; }
+.step-num { width:24px; height:24px; border-radius:50%; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; }
+.step-row input { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:6px 8px; color:var(--text); font-size:12px; outline:none; width:100%; }
+.step-row input:focus { border-color:var(--brand); }
+.step-del { width:28px; height:28px; border-radius:6px; background:rgba(248,81,73,0.1); border:none; color:var(--red); cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; }
+.add-step { padding:8px; background:var(--bg3); border:none; border-top:1px solid var(--border); color:var(--text2); font-size:12px; cursor:pointer; width:100%; }
+.add-step:hover { color:var(--brand); }
+
+.modal-foot { padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; position:sticky; bottom:0; background:var(--bg2); border-radius:0 0 16px 16px; }
+
+/* Toast */
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--green); color:#fff; padding:10px 20px; border-radius:10px; font-size:13px; font-weight:600; z-index:999; transition:transform .3s; pointer-events:none; }
+.toast.show { transform:translateX(-50%) translateY(0); }
+
+/* Image upload & preview */
+.upload-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.upload-row input[type=file] { font-size:12px; color:var(--text2); }
+.img-preview { width:100%; min-height:80px; max-height:160px; background:var(--bg); border:1px dashed var(--border); border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; color:var(--text3); font-size:12px; }
+.img-preview img { width:100%; height:100%; object-fit:contain; }
+.img-preview.has-img { border-style:solid; }
+
+/* Responsive */
+@media(max-width:768px) {
+  .sidebar { display:none; }
+  .stats { grid-template-columns:1fr 1fr; }
+  .search { width:100%; }
+  .modal { width:95vw; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1><span>CS2</span> 战术大师 - 开发者后台</h1>
+  <div class="actions">
+    <button class="btn btn-secondary" onclick="exportData()">导出 data.json</button>
+    <button class="btn btn-secondary" onclick="window.open('./index.html','_blank')">预览前端</button>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="item active" onclick="switchTab('utilities')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+      投掷道具
+      <span class="count" id="utilityCount">0</span>
+    </div>
+    <div class="item" onclick="switchTab('maps')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 5l7 4 7-4z"/><path d="M1 11l7 4 7-4" opacity=".5"/></svg>
+      地图管理
+      <span class="count" id="mapCount">0</span>
+    </div>
+    <div class="item" onclick="switchTab('teams')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="5" cy="6" r="3"/><circle cx="12" cy="6" r="2.5"/><circle cx="8" cy="12" r="3.5"/></svg>
+      战队管理
+    </div>
+  </div>
+
+  <div class="main" id="mainContent">
+    <!-- Content injected by JS -->
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let DATA = { maps:{}, utilities:[], teams:[] };
+
+async function loadData() {
+  const res = await fetch('/api/data?t=' + Date.now());
+  DATA = await res.json();
+  renderSidebar();
+  switchTab('utilities');
+}
+
+function renderSidebar() {
+  document.getElementById('utilityCount').textContent = DATA.utilities.length;
+  document.getElementById('mapCount').textContent = Object.keys(DATA.maps).length;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.sidebar .item').forEach(e => e.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  if (tab === 'utilities') renderUtilities();
+  else if (tab === 'maps') renderMaps();
+  else if (tab === 'teams') renderTeams();
+}
+
+function showToast(msg, color) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = color || 'var(--green)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== UTILITIES TAB =====
+let CURRENT_MAP_FILTER = 'all';
+
+function renderUtilities() {
+  const typeNames = {smoke:'烟雾',flash:'闪光',fire:'燃烧',he:'手雷',decoy:'诱饵'};
+  const diffColors = {beginner:'var(--green)',intermediate:'#FFC312',advanced:'var(--red)'};
+
+  // Build map filter chips
+  const mapEntries = Object.entries(DATA.maps);
+  const mapChips = mapEntries.map(([k,v]) => {
+    const count = DATA.utilities.filter(u=>u.mapId===k).length;
+    return `<div class="map-chip ${CURRENT_MAP_FILTER===k?'active':''}" data-map="${k}" onclick="setMapFilter('${k}')">
+      <img src="${v.img}" style="width:16px;height:10px;object-fit:cover;border-radius:2px;" onerror="this.style.display='none'">${v.nameCN}
+      <span class="chip-count">${count}</span>
+    </div>`;
+  }).join('');
+
+  // Build grouped table rows
+  let utilitiesToShow = DATA.utilities;
+  if (CURRENT_MAP_FILTER !== 'all') {
+    utilitiesToShow = DATA.utilities.filter(u => u.mapId === CURRENT_MAP_FILTER);
+  }
+
+  // Group by map
+  const groups = {};
+  utilitiesToShow.forEach(u => {
+    if (!groups[u.mapId]) groups[u.mapId] = [];
+    groups[u.mapId].push(u);
+  });
+
+  let tableBodyHTML = '';
+  if (utilitiesToShow.length === 0) {
+    tableBodyHTML = '<tr><td colspan="9" class="empty-state">暂无数据</td></tr>';
+  } else {
+    // Sort map keys by map order in DATA.maps
+    const sortedMapIds = Object.keys(DATA.maps).filter(m => groups[m]);
+    sortedMapIds.forEach(mapId => {
+      const map = DATA.maps[mapId];
+      const items = groups[mapId];
+      // Map section title row (spans all columns)
+      tableBodyHTML += `<tr class="map-section-row" data-map="${mapId}">
+        <td colspan="9" class="map-section-title">
+          <img src="${map.img}" class="map-icon" onerror="this.style.display='none'">
+          <span>${map.nameCN} (${map.name})</span>
+          <span class="map-count">${items.length} 个道具</span>
+        </td>
+      </tr>`;
+      // Items rows
+      tableBodyHTML += items.map(u => `<tr data-map="${mapId}">
+          <td><img src="${u.img}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'"></td>
+          <td><div style="font-weight:600">${u.name}</div><div style="font-size:11px;color:var(--text3)">${u.nameEN}</div></td>
+          <td><span class="tag-sm t-${u.type}">${typeNames[u.type]||u.type}</span></td>
+          <td><span class="tag-sm side-${u.side}">${u.side}</span></td>
+          <td><span class="diff-dot" style="background:${diffColors[u.difficulty]}"></span>${u.difficulty==='beginner'?'简单':u.difficulty==='intermediate'?'中等':'困难'}</td>
+          <td>${u.throwType}</td>
+          <td>${u.aimImg||u.resultImg ? '<span style="color:var(--brand);font-size:11px">&#10003; 有</span>' : '<span style="color:var(--text3);font-size:11px">&#10007; 无</span>'}</td>
+          <td>${u.video ? '<span class="video-tag has">&#10003; 有视频</span>' : '<span class="video-tag empty">&#10007; 无视频</span>'}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-secondary" onclick="openEditor('${u.id}')">编辑</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteUtility('${u.id}')">删除</button>
+          </td>
+        </tr>`).join('');
+    });
+  }
+
+  const html = `
+    <div class="stats">
+      <div class="stat-card"><div class="label">总投掷道具</div><div class="value">${DATA.utilities.length}</div></div>
+      <div class="stat-card"><div class="label">有视频</div><div class="value" style="color:var(--green)">${DATA.utilities.filter(u=>u.video).length}</div></div>
+      <div class="stat-card"><div class="label">有参考图</div><div class="value" style="color:var(--brand)">${DATA.utilities.filter(u=>u.aimImg||u.resultImg).length}</div></div>
+      <div class="stat-card"><div class="label">烟雾弹</div><div class="value">${DATA.utilities.filter(u=>u.type==='smoke').length}</div></div>
+      <div class="stat-card"><div class="label">闪光弹</div><div class="value">${DATA.utilities.filter(u=>u.type==='flash').length}</div></div>
+    </div>
+    <div class="table-header">
+      <h2>投掷道具列表</h2>
+      <div style="display:flex;gap:8px">
+        <input class="search" id="searchInput" placeholder="搜索名称 / 英文 / 位置..." oninput="filterUtilities()">
+        <button class="btn btn-primary" onclick="openEditor('new')">+ 新增道具</button>
+      </div>
+    </div>
+    <div class="map-filters">
+      <div class="map-chip ${CURRENT_MAP_FILTER==='all'?'active':''}" data-map="all" onclick="setMapFilter('all')">
+        全部<span class="chip-count">${DATA.utilities.length}</span>
+      </div>
+      ${mapChips}
+    </div>
+    <table>
+      <thead><tr>
+        <th>预览</th><th>名称</th><th>类型</th><th>阵营</th><th>难度</th><th>投掷方式</th><th>参考图</th><th>视频</th><th>操作</th>
+      </tr></thead>
+      <tbody id="tableBody">
+        ${tableBodyHTML}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function setMapFilter(mapId) {
+  CURRENT_MAP_FILTER = mapId;
+  renderUtilities();
+}
+
+function filterUtilities() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#tableBody tr:not(.map-section-row)');
+  const sectionRows = document.querySelectorAll('#tableBody tr.map-section-row');
+  rows.forEach(tr => {
+    const match = tr.textContent.toLowerCase().includes(q);
+    tr.style.display = match ? '' : 'none';
+  });
+  // Hide section titles that have no visible children
+  sectionRows.forEach(sr => {
+    const mapId = sr.dataset.map;
+    const childRows = document.querySelectorAll('#tableBody tr[data-map="'+mapId+'"]:not(.map-section-row)');
+    let hasVisible = false;
+    childRows.forEach(r => { if (r.style.display !== 'none') hasVisible = true; });
+    sr.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+// ===== EDITOR =====
+function openEditor(id) {
+  const u = id === 'new' ? {id:'',name:'',nameEN:'',type:'smoke',mapId:'mirage',region:'',side:'T',difficulty:'beginner',throwType:'跳投',target:'',from:'',img:'',video:'',aimImg:'',resultImg:'',steps:[]} : DATA.utilities.find(x=>x.id===id);
+  if (!u && id !== 'new') return;
+
+  const mapOptions = Object.entries(DATA.maps).map(([k,v]) => `<option value="${k}" ${u.mapId===k?'selected':''}>${v.nameCN} (${v.name})</option>`).join('');
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-head">
+      <h2>${id === 'new' ? '新增投掷道具' : '编辑 - ' + u.name}</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>ID（唯一标识，如 mir_smoke_001）</label>
+        <input id="f_id" value="${u.id}" ${id!=='new'?'readonly style="opacity:0.6"':''} placeholder="mir_smoke_xxx">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>中文名称</label>
+          <input id="f_name" value="${u.name}" placeholder="楼梯烟-后巷投掷">
+        </div>
+        <div class="form-group">
+          <label>英文名称</label>
+          <input id="f_nameEN" value="${u.nameEN}" placeholder="Stairs Smoke From Back Alley">
+        </div>
+      </div>
+      <div class="form-row3">
+        <div class="form-group">
+          <label>道具类型</label>
+          <select id="f_type">
+            <option value="smoke" ${u.type==='smoke'?'selected':''}>烟雾弹</option>
+            <option value="flash" ${u.type==='flash'?'selected':''}>闪光弹</option>
+            <option value="fire" ${u.type==='fire'?'selected':''}>燃烧弹</option>
+            <option value="he" ${u.type==='he'?'selected':''}>手雷</option>
+            <option value="decoy" ${u.type==='decoy'?'selected':''}>诱饵弹</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>阵营</label>
+          <select id="f_side">
+            <option value="T" ${u.side==='T'?'selected':''}>T方</option>
+            <option value="CT" ${u.side==='CT'?'selected':''}>CT方</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>难度</label>
+          <select id="f_difficulty">
+            <option value="beginner" ${u.difficulty==='beginner'?'selected':''}>简单</option>
+            <option value="intermediate" ${u.difficulty==='intermediate'?'selected':''}>中等</option>
+            <option value="advanced" ${u.difficulty==='advanced'?'selected':''}>困难</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row3">
+        <div class="form-group">
+          <label>投掷方式</label>
+          <select id="f_throwType">
+            <option value="跳投" ${u.throwType==='跳投'?'selected':''}>跳投</option>
+            <option value="站投" ${u.throwType==='站投'?'selected':''}>站投</option>
+            <option value="跑投" ${u.throwType==='跑投'?'selected':''}>跑投</option>
+            <option value="弹出" ${u.throwType==='弹出'?'selected':''}>弹出</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>地图</label>
+          <select id="f_mapId">${mapOptions}</select>
+        </div>
+        <div class="form-group">
+          <label>区域 (如 A Site, B Site)</label>
+          <input id="f_region" value="${u.region}" placeholder="A Site">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>投掷点 (from)</label>
+          <input id="f_from" value="${u.from}" placeholder="Back Alley">
+        </div>
+        <div class="form-group">
+          <label>目标位置 (target)</label>
+          <input id="f_target" value="${u.target}" placeholder="Stairs">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>封面图片</label>
+        <div class="upload-row">
+          <input type="file" id="f_img_file" accept="image/*" onchange="uploadImg('f_img_file','f_img_preview','f_img')">
+          <input type="hidden" id="f_img" value="${u.img||''}">
+        </div>
+        <div class="img-preview" id="f_img_preview">${u.img ? `<img src="${u.img}">` : '暂无封面'}</div>
+      </div>
+      <div class="form-group">
+        <label>视频文件（上传后自动播放）</label>
+        <div class="upload-row">
+          <input type="file" id="f_video_file" accept="video/*" onchange="uploadVideo('f_video_file','f_video_preview','f_video')">
+          <input type="hidden" id="f_video" value="${u.video||''}">
+        </div>
+        <div class="img-preview" id="f_video_preview">${u.video ? `<video src="${u.video}" controls style="max-width:200px;max-height:120px"></video>` : '暂无视频'}</div>
+      </div>
+      <div class="form-group">
+        <label>准星位置图</label>
+        <div class="upload-row">
+          <input type="file" id="f_aimImg_file" accept="image/*" onchange="uploadImg('f_aimImg_file','f_aimImg_preview','f_aimImg')">
+          <input type="hidden" id="f_aimImg" value="${u.aimImg||''}">
+        </div>
+        <div class="img-preview" id="f_aimImg_preview">${u.aimImg ? `<img src="${u.aimImg}">` : '暂无准星参考图'}</div>
+      </div>
+      <div class="form-group">
+        <label>效果展示图</label>
+        <div class="upload-row">
+          <input type="file" id="f_resultImg_file" accept="image/*" onchange="uploadImg('f_resultImg_file','f_resultImg_preview','f_resultImg')">
+          <input type="hidden" id="f_resultImg" value="${u.resultImg||''}">
+        </div>
+        <div class="img-preview" id="f_resultImg_preview">${u.resultImg ? `<img src="${u.resultImg}">` : '暂无效果展示图'}</div>
+      </div>
+      <div class="form-group">
+        <label>投掷步骤</label>
+        <div class="steps-editor" id="stepsEditor">
+          ${(u.steps||[]).map((s,i) => stepRowHTML(s,i)).join('')}
+        </div>
+        <button class="add-step" onclick="addStep()">+ 添加步骤</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveUtility('${id}')">保存</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function stepRowHTML(s, i) {
+  return `<div class="step-row" data-idx="${i}">
+    <div class="step-num">${i+1}</div>
+    <input placeholder="位置 (如 Back Alley)" value="${s.callout||''}" class="sc">
+    <input placeholder="说明 (如 站在T家角落)" value="${s.instruction||''}" class="si">
+    <input placeholder="操作 (如 左键跳投)" value="${s.action||''}" class="sa">
+    <button class="step-del" onclick="removeStep(this)">&times;</button>
+  </div>`;
+}
+
+function addStep() {
+  const editor = document.getElementById('stepsEditor');
+  const count = editor.querySelectorAll('.step-row').length;
+  editor.insertAdjacentHTML('beforeend', stepRowHTML({callout:'',instruction:'',action:''}, count));
+  reindexSteps();
+}
+
+function removeStep(btn) {
+  btn.closest('.step-row').remove();
+  reindexSteps();
+}
+
+function reindexSteps() {
+  document.querySelectorAll('#stepsEditor .step-row').forEach((row, i) => {
+    row.querySelector('.step-num').textContent = i + 1;
+  });
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function saveUtility(origId) {
+  const id = document.getElementById('f_id').value.trim();
+  if (!id) return showToast('请填写 ID', 'var(--red)');
+
+  const steps = [];
+  document.querySelectorAll('#stepsEditor .step-row').forEach(row => {
+    const callout = row.querySelector('.sc').value;
+    const instruction = row.querySelector('.si').value;
+    const action = row.querySelector('.sa').value;
+    if (callout || instruction || action) steps.push({callout, instruction, action});
+  });
+
+  const item = {
+    id, name: document.getElementById('f_name').value,
+    nameEN: document.getElementById('f_nameEN').value,
+    type: document.getElementById('f_type').value,
+    mapId: document.getElementById('f_mapId').value,
+    region: document.getElementById('f_region').value,
+    side: document.getElementById('f_side').value,
+    difficulty: document.getElementById('f_difficulty').value,
+    throwType: document.getElementById('f_throwType').value,
+    target: document.getElementById('f_target').value,
+    from: document.getElementById('f_from').value,
+    img: document.getElementById('f_img').value,
+    video: document.getElementById('f_video').value,
+    aimImg: document.getElementById('f_aimImg').value,
+    resultImg: document.getElementById('f_resultImg').value,
+    steps
+  };
+
+  if (origId === 'new') {
+    DATA.utilities.push(item);
+    showToast('新增成功');
+  } else {
+    const idx = DATA.utilities.findIndex(x => x.id === origId);
+    if (idx >= 0) DATA.utilities[idx] = item;
+    showToast('保存成功');
+  }
+
+  closeModal();
+  renderUtilities();
+  saveDataJSON();
+}
+
+function deleteUtility(id) {
+  if (!confirm('确认删除这个投掷道具？')) return;
+  DATA.utilities = DATA.utilities.filter(x => x.id !== id);
+  renderUtilities();
+  saveDataJSON();
+  showToast('已删除', 'var(--red)');
+}
+
+// ===== MAPS TAB =====
+function renderMaps() {
+  const html = `
+    <div class="table-header">
+      <h2>地图管理</h2>
+      <button class="btn btn-primary" onclick="openMapEditor('new')">+ 新增地图</button>
+    </div>
+    <table>
+      <thead><tr><th>Map ID</th><th>英文名</th><th>中文名</th><th>道具数量</th><th>操作</th></tr></thead>
+      <tbody>
+        ${Object.entries(DATA.maps).map(([k,v]) => {
+          const count = DATA.utilities.filter(u=>u.mapId===k).length;
+          return `<tr><td>${k}</td><td>${v.name}</td><td>${v.nameCN}</td><td>${count}</td>
+            <td class="actions-cell">
+              <button class="btn btn-sm btn-secondary" onclick="openMapEditor('${k}')">编辑</button>
+            </td></tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function openMapEditor(id) {
+  const m = id === 'new' ? {id:'',name:'',nameCN:''} : DATA.maps[id];
+  if (!m && id !== 'new') return;
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-head">
+      <h2>${id==='new'?'新增地图':'编辑地图 - '+m.nameCN}</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Map ID (如 mirage, dust2)</label>
+        <input id="fm_id" value="${m.id}" ${id!=='new'?'readonly style="opacity:0.6"':''} placeholder="mirage">
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>英文名</label><input id="fm_name" value="${m.name}" placeholder="Mirage"></div>
+        <div class="form-group"><label>中文名</label><input id="fm_nameCN" value="${m.nameCN}" placeholder="荒漠迷城"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveMap('${id}')">保存</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function saveMap(origId) {
+  const id = document.getElementById('fm_id').value.trim();
+  if (!id) return showToast('请填写 ID','var(--red)');
+  DATA.maps[id] = {
+    id, name: document.getElementById('fm_name').value,
+    nameCN: document.getElementById('fm_nameCN').value
+  };
+  closeModal(); renderMaps(); saveDataJSON();
+  showToast('保存成功');
+}
+
+// ===== TEAMS TAB =====
+function renderTeams() {
+  const html = `
+    <div class="table-header">
+      <h2>战队管理</h2>
+      <button class="btn btn-primary" onclick="openTeamEditor('new')">+ 新增战队</button>
+    </div>
+    <table>
+      <thead><tr><th>ID</th><th>全名</th><th>简称</th><th>中文名</th><th>颜色</th><th>Logo</th><th>操作</th></tr></thead>
+      <tbody>
+        ${DATA.teams.map((t,i) => `<tr>
+          <td>${t.id}</td><td>${t.name}</td><td>${t.short}</td><td>${t.cnName||'-'}</td>
+          <td><span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:${t.color||'#666'};vertical-align:middle"></span> ${t.color||'-'}</td>
+          <td>${t.logo||'-'}</td>
+          <td class="actions-cell">
+            <button class="btn btn-sm btn-secondary" onclick="openTeamEditor(${i})">编辑</button>
+          </td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function openTeamEditor(idx) {
+  const t = idx === 'new' ? {id:'',name:'',short:'',cnName:'',color:'',logo:''} : DATA.teams[idx];
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-head">
+      <h2>${idx==='new'?'新增战队':'编辑战队 - '+t.name}</h2>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row3">
+        <div class="form-group"><label>ID</label><input id="ft_id" value="${t.id}" placeholder="faze"></div>
+        <div class="form-group"><label>全名</label><input id="ft_name" value="${t.name}" placeholder="FaZe Clan"></div>
+        <div class="form-group"><label>简称</label><input id="ft_short" value="${t.short}" placeholder="FaZe"></div>
+      </div>
+      <div class="form-row3">
+        <div class="form-group"><label>中文名</label><input id="ft_cnName" value="${t.cnName||''}" placeholder="FaZe"></div>
+        <div class="form-group"><label>颜色</label><input id="ft_color" value="${t.color||''}" placeholder="#E2231A"></div>
+        <div class="form-group"><label>Logo 字母</label><input id="ft_logo" value="${t.logo||''}" placeholder="F"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveTeam('${idx}')">保存</button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function saveTeam(origIdx) {
+  const item = {
+    id: document.getElementById('ft_id').value,
+    name: document.getElementById('ft_name').value,
+    short: document.getElementById('ft_short').value,
+    cnName: document.getElementById('ft_cnName').value,
+    color: document.getElementById('ft_color').value,
+    logo: document.getElementById('ft_logo').value
+  };
+  if (origIdx === 'new') DATA.teams.push(item);
+  else DATA.teams[parseInt(origIdx)] = item;
+  closeModal(); renderTeams(); saveDataJSON();
+  showToast('保存成功');
+}
+
+// ===== UPLOAD IMAGE =====
+async function uploadImg(fileInputId, previewId, hiddenInputId) {
+  const fileInput = document.getElementById(fileInputId);
+  const preview = document.getElementById(previewId);
+  const hiddenInput = document.getElementById(hiddenInputId);
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+    showToast('请先选择图片');
+    return;
+  }
+  const formData = new FormData();
+  formData.append('file', fileInput.files[0]);
+  showToast('正在上传...', 0);
+  try {
+    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+    const result = await res.json();
+    if (result.success && result.url) {
+      hiddenInput.value = result.url;
+      preview.innerHTML = '<img src="' + result.url + '?t=' + Date.now() + '" alt="preview">';
+      preview.classList.add('has-img');
+      showToast('上传成功');
+    } else {
+      showToast('上传失败: ' + (result.error || '未知错误'));
+    }
+  } catch (e) {
+    console.error('Upload failed:', e);
+    showToast('上传失败，请检查网络');
+  }
+}
+
+// ===== UPLOAD VIDEO =====
+async function uploadVideo(fileInputId, previewId, hiddenInputId) {
+  const fileInput = document.getElementById(fileInputId);
+  const preview = document.getElementById(previewId);
+  const hiddenInput = document.getElementById(hiddenInputId);
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+    showToast('请先选择视频文件');
+    return;
+  }
+  const file = fileInput.files[0];
+  if (!file.type.startsWith('video/')) {
+    showToast('请选择视频文件（MP4/WebM）');
+    return;
+  }
+  const formData = new FormData();
+  formData.append('file', file);
+  showToast('正在上传视频...', 0);
+  try {
+    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+    const result = await res.json();
+    if (result.success && result.url) {
+      hiddenInput.value = result.url;
+      preview.innerHTML = '<video src="' + result.url + '?t=' + Date.now() + '" controls style="max-width:200px;max-height:120px"></video>';
+      preview.classList.add('has-img');
+      showToast('视频上传成功');
+    } else {
+      showToast('上传失败: ' + (result.error || '未知错误'));
+    }
+  } catch (e) {
+    console.error('Video upload failed:', e);
+    showToast('上传失败，请检查网络');
+  }
+}
+
+// ===== SAVE / EXPORT =====
+async function saveDataJSON() {
+  try {
+    const res = await fetch('/api/data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(DATA, null, 2)
+    });
+    const result = await res.json();
+    if (result.success) {
+      showToast('数据已保存到服务器');
+    } else {
+      showToast('保存失败: ' + (result.error || '未知错误'));
+    }
+  } catch (e) {
+    console.error('Save failed:', e);
+    showToast('保存失败，请检查网络连接');
+  }
+}
+
+function exportData() {
+  saveDataJSON();
+}
+
+// Click outside modal to close
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Init
+loadData();
+</script>
+</body>
+</html>

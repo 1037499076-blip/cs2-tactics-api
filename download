@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+uploads/*.png
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.gif
+uploads/*.webp
+*.bak
+test-api.js

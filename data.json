@@ -1,0 +1,2254 @@
+{
+  "maps": {
+    "1": {
+      "id": "1",
+      "name": "Building",
+      "nameCN": "大厦"
+    },
+    "mirage": {
+      "id": "mirage",
+      "name": "Mirage",
+      "nameCN": "荒漠迷城"
+    },
+    "dust2": {
+      "id": "dust2",
+      "name": "Dust II",
+      "nameCN": "炙热沙城二"
+    },
+    "inferno": {
+      "id": "inferno",
+      "name": "Inferno",
+      "nameCN": "炼狱小镇"
+    },
+    "nuke": {
+      "id": "nuke",
+      "name": "Nuke",
+      "nameCN": "核子危机"
+    },
+    "anubis": {
+      "id": "anubis",
+      "name": "Anubis",
+      "nameCN": "阿努比斯"
+    },
+    "overpass": {
+      "id": "overpass",
+      "name": "Overpass",
+      "nameCN": "死亡游乐园"
+    },
+    "ancient": {
+      "id": "ancient",
+      "name": "Ancient",
+      "nameCN": "远古遗迹"
+    }
+  },
+  "teams": [
+    {
+      "id": "all",
+      "name": "全部战队",
+      "short": "",
+      "logo": "",
+      "color": ""
+    },
+    {
+      "id": "faze",
+      "name": "FaZe Clan",
+      "short": "FaZe",
+      "logo": "F",
+      "color": "#E2231A",
+      "cnName": "FaZe"
+    },
+    {
+      "id": "navi",
+      "name": "NAVI",
+      "short": "NaVi",
+      "logo": "N",
+      "color": "#FFD700",
+      "cnName": "NaVi"
+    },
+    {
+      "id": "g2",
+      "name": "G2 Esports",
+      "short": "G2",
+      "logo": "G",
+      "color": "#00ADEF",
+      "cnName": "G2"
+    },
+    {
+      "id": "vitality",
+      "name": "Team Vitality",
+      "short": "VIT",
+      "logo": "V",
+      "color": "#FFD700",
+      "cnName": "小蜜蜂"
+    },
+    {
+      "id": "spirit",
+      "name": "Team Spirit",
+      "short": "Spirit",
+      "logo": "S",
+      "color": "#00B4D8",
+      "cnName": "绿龙"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "short": "MOUZ",
+      "logo": "M",
+      "color": "#6A0DAD",
+      "cnName": "MOUZ"
+    },
+    {
+      "id": "liquid",
+      "name": "Team Liquid",
+      "short": "Liquid",
+      "logo": "L",
+      "color": "#0055A4",
+      "cnName": "液体"
+    },
+    {
+      "id": "c9",
+      "name": "Cloud9",
+      "short": "C9",
+      "logo": "C",
+      "color": "#009FDA",
+      "cnName": "C9"
+    }
+  ],
+  "utilities": [
+    {
+      "id": "mir_smoke_001",
+      "name": "楼梯烟-后巷投掷",
+      "nameEN": "Stairs Smoke From Back Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "Back Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/stairs/stairs-smoke-from-back-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Back Alley",
+          "instruction": "靠住后巷墙壁，站在角落",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口，封堵CT视野",
+          "action": "等待1.5秒"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_002",
+      "name": "链接烟-后巷投掷",
+      "nameEN": "Jungle Connector Smoke From Back Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Jungle",
+      "from": "Back Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/jungle-connector-smoke-from-back-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Back Alley",
+          "instruction": "靠左墙壁，看向天空",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Jungle",
+          "instruction": "烟雾封锁连接通道",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_003",
+      "name": "坡道烟-Jungle",
+      "nameEN": "Ramp Smoke From Jungle",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "Jungle",
+      "img": "https://assets.cs2util.com/mirage/smoke/ramp/ramp-smoke-from-jungle-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Jungle",
+          "instruction": "站在Jungle内侧",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "烟雾封锁坡道入口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_004",
+      "name": "坡道烟-梯子房",
+      "nameEN": "Ramp Smoke From Ladder Room",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "Ladder Room",
+      "img": "https://assets.cs2util.com/mirage/smoke/ramp/ramp-smoke-from-ladder-room-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Ladder Room",
+          "instruction": "站在梯子房门口",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "烟雾封锁坡道",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_005",
+      "name": "Jungle烟-侧巷",
+      "nameEN": "Jungle Smoke From Side Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Jungle",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/jungle/jungle-smoke-from-side-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷拐角",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Jungle",
+          "instruction": "烟雾封锁Jungle区域",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_006",
+      "name": "天禄五环烟-Bench",
+      "nameEN": "Tyloo Five-Ring Smoke Bench",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Bench",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/tyloo/tyloo-five-ring-smoke-bench-3-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "对准Bench方向",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Bench",
+          "instruction": "烟雾覆盖Bench位",
+          "action": "配合其他四环"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_007",
+      "name": "天禄五环烟-阳台下",
+      "nameEN": "Tyloo Five-Ring Smoke Under Balcony",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Under Balcony",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/tyloo/tyloo-five-ring-smoke-under-balcony-5-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "对准阳台下方",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Under Balcony",
+          "instruction": "烟雾覆盖阳台下方",
+          "action": "配合其他四环"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_008",
+      "name": "CT烟-地下通道",
+      "nameEN": "CT Smoke From Underpass",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "CT Spawn",
+      "from": "Underpass",
+      "img": "https://assets.cs2util.com/mirage/smoke/ct-spawn/ct-smoke-from-underpass-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Underpass",
+          "instruction": "站在地下通道尽头",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "CT Spawn",
+          "instruction": "烟雾封锁CT出生点",
+          "action": "推进A点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_009",
+      "name": "链接烟-T屋顶",
+      "nameEN": "Jungle&Connector Smoke From TRoof",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Jungle&Connector",
+      "from": "TRoof",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/jungle-connector-smoke-c-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "TRoof",
+          "instruction": "站在T屋顶边缘",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Jungle&Connector",
+          "instruction": "一颗烟封两个位置",
+          "action": "立即推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_010",
+      "name": "CT烟-T家封锁",
+      "nameEN": "CT Smoke From T Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跑投",
+      "target": "CT Spawn",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/ct-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "从T家向CT方向跑动",
+          "action": "左键跑投"
+        },
+        {
+          "callout": "CT Spawn",
+          "instruction": "烟雾封锁CT出生点",
+          "action": "继续推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_011",
+      "name": "楼梯烟-T家点位2",
+      "nameEN": "Stairs Smoke From T Spawn2",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/stairs-smoke-from-t-spawn2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第二个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_012",
+      "name": "Jungle烟-Cart",
+      "nameEN": "Jungle Smoke From Cart",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Jungle",
+      "from": "Cart",
+      "img": "https://assets.cs2util.com/mirage/smoke/jungle/jungle-smoke-from-cart-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Cart",
+          "instruction": "站在小车位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Jungle",
+          "instruction": "烟雾封锁Jungle",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_013",
+      "name": "楼梯烟-T家点位1",
+      "nameEN": "Stairs Smoke From T Spawn1",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/stairs-smoke-from-t-spawn1-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第一个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_014",
+      "name": "坡道烟-CT家",
+      "nameEN": "Ramp Smoke From CT Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "CT Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/ramp/ramp-smoke-from-ct-spawn2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "CT Spawn",
+          "instruction": "站在CT出生点",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "烟雾封锁坡道入口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_015",
+      "name": "楼梯烟-T屋顶",
+      "nameEN": "Stairs Smoke From TRoof",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "TRoof",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/stairs-smoke-from-troof-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "TRoof",
+          "instruction": "站在T屋顶边缘",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_016",
+      "name": "天禄五环烟-Jungle",
+      "nameEN": "Tyloo Five-Ring Smoke Jungle",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Jungle",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/tyloo/tyloo-five-ring-smoke-jungle-2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "对准Jungle方向",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Jungle",
+          "instruction": "烟雾覆盖Jungle",
+          "action": "配合其他四环"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_017",
+      "name": "天禄五环烟-楼梯",
+      "nameEN": "Tyloo Five-Ring Smoke Stairs",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/tyloo/tyloo-five-ring-smoke-stairs-1-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "对准楼梯方向",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾覆盖楼梯",
+          "action": "配合其他四环"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_018",
+      "name": "链接烟-A坡道",
+      "nameEN": "Jungle&Connector Smoke From A Ramp",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Jungle&Connector",
+      "from": "A Ramp",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/jungle%26connector-smoke-from-a-ramp-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "A Ramp",
+          "instruction": "站在A坡道",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Jungle&Connector",
+          "instruction": "一颗烟封两个位置",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_019",
+      "name": "坡道烟-CT位",
+      "nameEN": "Ramp Smoke From CT",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "CT",
+      "img": "https://assets.cs2util.com/mirage/smoke/ramp/ramp-smoke-from-ct-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "CT位",
+          "instruction": "站在CT防守位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "烟雾封锁坡道",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_020",
+      "name": "楼梯烟-T屋顶门",
+      "nameEN": "Stairs Smoke From TRoof Gate",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Stairs",
+      "from": "TRoof Gate",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/stairs-smoke-from-troof-gate-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "TRoof Gate",
+          "instruction": "站在T屋顶门边",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_021",
+      "name": "天禄五环烟-默认",
+      "nameEN": "Tyloo Five-Ring Smoke Default",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Default",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/tyloo/tyloo-five-ring-smoke-default-4-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "对准默认位置",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Default",
+          "instruction": "烟雾覆盖默认位",
+          "action": "配合其他四环"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_022",
+      "name": "CT烟-A坡道",
+      "nameEN": "CT Smoke From A Ramp",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "CT Spawn",
+      "from": "A Ramp",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/ct-smoke-from-a-ramp-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "A Ramp",
+          "instruction": "站在A坡道",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "CT Spawn",
+          "instruction": "烟雾封锁CT出生点",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_023",
+      "name": "楼梯烟-A坡道1",
+      "nameEN": "Stairs Smoke From A Ramp1",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Stairs",
+      "from": "A Ramp",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/stairs-smoke-from-a-ramp1-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "A Ramp",
+          "instruction": "站在A坡道",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "烟雾落在楼梯口",
+          "action": "等待"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_024",
+      "name": "坡道烟-侧巷",
+      "nameEN": "Ramp Smoke From Side Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Ramp",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/ramp/ramp-smoke-from-side-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "烟雾封锁坡道",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_025",
+      "name": "B2防守烟",
+      "nameEN": "B2 Defense Smoke",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "B2",
+      "from": "B Site",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/b2-defense-smoke-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "B Site",
+          "instruction": "站在B点后方",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B2",
+          "instruction": "烟雾封锁B2入口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_026",
+      "name": "Van烟-CT家",
+      "nameEN": "Van Smoke From CT Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Van",
+      "from": "CT Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/van-smoke-from-ct-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "CT Spawn",
+          "instruction": "站在CT出生点",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Van",
+          "instruction": "烟雾封锁Van位",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_027",
+      "name": "B Short Boost防守烟",
+      "nameEN": "Boost Defense Smoke For B Short",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "B Short",
+      "from": "B Site",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/boost-defense-smoke-for-b-short-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "B Site",
+          "instruction": "站在Boost位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短入口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_028",
+      "name": "B窗口烟-侧巷1",
+      "nameEN": "B Window Smoke From Side Alley1",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "B Window",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/b-window-smoke-from-side-alley1-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷拐角",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "B Window",
+          "instruction": "烟雾封锁B窗口",
+          "action": "推进B点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_029",
+      "name": "Market门烟-T房",
+      "nameEN": "Market Door Smoke From T House",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Market Door",
+      "from": "T House",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/market-door-smoke-from-t-house-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T House",
+          "instruction": "站在T房门口",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Market Door",
+          "instruction": "烟雾封锁Market门",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_030",
+      "name": "Market门烟-侧巷",
+      "nameEN": "Market Door Smoke From Side Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Market Door",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/b-door-smoke-from-side-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Market Door",
+          "instruction": "烟雾封锁Market门",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_031",
+      "name": "Market窗口烟-T房",
+      "nameEN": "Market Window Smoke From T House",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Market Window",
+      "from": "T House",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-site/market-window-smoke-from-t-house-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T House",
+          "instruction": "站在T房窗口旁",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Market Window",
+          "instruction": "烟雾封锁Market窗口",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_032",
+      "name": "Apartments烟-Market",
+      "nameEN": "Apartments Smoke From Market",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Apartments",
+      "from": "Market",
+      "img": "https://assets.cs2util.com/mirage/smoke/apartments/apartments-smoke-from-market-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Market",
+          "instruction": "站在Market门口",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Apartments",
+          "instruction": "烟雾封锁公寓入口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_033",
+      "name": "窗口速烟-T家",
+      "nameEN": "Fast Window Smoke From T Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家垃圾桶旁",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住中门窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_034",
+      "name": "窗口烟-T家垃圾桶",
+      "nameEN": "Window Smoke From T Spawn Trash Can",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/window-smoke-from-t-spawn-trash-can-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在垃圾桶旁",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_035",
+      "name": "窗口速烟-T家3",
+      "nameEN": "Fast Window Smoke From T Spawn3",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn3-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第三个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_036",
+      "name": "窗口速烟-T家5",
+      "nameEN": "Fast Window Smoke From T Spawn5",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn5-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第五个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_037",
+      "name": "延迟窗口烟-T家(7.3s)",
+      "nameEN": "Late Window Smoke From T Home",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Home",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/later-window-smoke-from-spawn-a-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Home",
+          "instruction": "站在T家",
+          "action": "左键跳投(7.3秒延迟)"
+        },
+        {
+          "callout": "Window",
+          "instruction": "延迟烟雾封窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_038",
+      "name": "窗口速烟-T家4",
+      "nameEN": "Fast Window Smoke From T Spawn4",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn4-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第四个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_039",
+      "name": "窗口速烟-T家2",
+      "nameEN": "Fast Window Smoke From T Spawn2",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Window",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/fast-window-smoke-from-t-spawn2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第二个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_040",
+      "name": "窗口烟-地下通道",
+      "nameEN": "Window Smoke From Underpass",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Window",
+      "from": "Underpass",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/window-smoke-from-underpass-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Underpass",
+          "instruction": "站在地下通道",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "控中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_041",
+      "name": "窗口烟-Cart",
+      "nameEN": "Window Smoke From Cart",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Window",
+      "from": "Cart",
+      "img": "https://assets.cs2util.com/mirage/smoke/window/window-smoke-from-cart8-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Cart",
+          "instruction": "站在小车位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Window",
+          "instruction": "烟雾封住窗口",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_042",
+      "name": "Connector内部烟-T家",
+      "nameEN": "Inside Connector Smoke From TSpawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/inside-connector-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector内部",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_043",
+      "name": "Connector内部烟-侧巷",
+      "nameEN": "Inside Connector Smoke From Side Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Connector",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/inside-connector-smoke-from-side-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_044",
+      "name": "Connector烟-T家",
+      "nameEN": "Connector Smoke From T Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/connector-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_045",
+      "name": "Connector内部烟-地下通道",
+      "nameEN": "Inside Connector Smoke From Underpass",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Connector",
+      "from": "Underpass",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/inside-connector-smoke-from-underpass-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Underpass",
+          "instruction": "站在地下通道",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_046",
+      "name": "Connector内部烟-Cart",
+      "nameEN": "Inside Connector Smoke From Cart",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Connector",
+      "from": "Cart",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/inside-connector-smoke-from-cart-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Cart",
+          "instruction": "站在小车位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_047",
+      "name": "Connector烟-T家2",
+      "nameEN": "Connector Smoke From T Spawn2",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/connector-smoke-from-t-spawn2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第二个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "烟雾封住Connector",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_048",
+      "name": "快速Connector烟-T家",
+      "nameEN": "Fast Connector Smoke From T Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跑投",
+      "target": "Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/connector/fast-connector-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "从T家跑动中",
+          "action": "左键跑投"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "快速烟雾封Connector",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_049",
+      "name": "B短烟-地下通道",
+      "nameEN": "B Short Smoke From Underpass",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "B Short",
+      "from": "Underpass",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-from-underpass-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Underpass",
+          "instruction": "站在地下通道尽头",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短入口",
+          "action": "推进B点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_050",
+      "name": "快速B短烟-T家",
+      "nameEN": "Fast B Short Smoke From T Spawn",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "跑投",
+      "target": "B Short",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/fast-b-short-smoke-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "从T家跑动中",
+          "action": "左键跑投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "快速烟雾封B短",
+          "action": "Rush B"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_051",
+      "name": "B短烟-侧巷(Rush B)",
+      "nameEN": "B Short Smoke From Side Alley",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "B Short",
+      "from": "Side Alley",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-from-side-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Side Alley",
+          "instruction": "站在侧巷",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短",
+          "action": "Rush B"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_052",
+      "name": "B短烟-House",
+      "nameEN": "B Short Smoke From House",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "B Short",
+      "from": "House",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-from-house-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "House",
+          "instruction": "站在House门口",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_053",
+      "name": "B短烟-T家2",
+      "nameEN": "B Short Smoke From T Spawn 2",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "B Short",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-from-t-spawn-2-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家第二个点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_054",
+      "name": "B短烟-中路转A",
+      "nameEN": "B Short Smoke For Mid-to-A Split",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "站投",
+      "target": "B Short",
+      "from": "Mid",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-for-mid-split-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Mid",
+          "instruction": "站在中路",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短配合A区进攻",
+          "action": "分割推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_055",
+      "name": "B短烟-Cart",
+      "nameEN": "B Short Smoke From Cart",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "B Short",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "B Short",
+      "from": "Cart",
+      "img": "https://assets.cs2util.com/mirage/smoke/b-short/b-short-smoke-from-cart-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Cart",
+          "instruction": "站在小车位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Short",
+          "instruction": "烟雾封锁B短",
+          "action": "架枪"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_056",
+      "name": "链接烟变体b",
+      "nameEN": "Jungle&Connector Smoke b",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Jungle&Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/jungle-connector-smoke-b-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家变体点位",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Jungle&Connector",
+          "instruction": "烟雾覆盖链接区域",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_smoke_057",
+      "name": "链接烟变体a",
+      "nameEN": "Jungle&Connector Smoke a",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "跳投",
+      "target": "Jungle&Connector",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/smoke/a-site/jungle-connector-smoke-a-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家变体点位a",
+          "action": "左键跳投"
+        },
+        {
+          "callout": "Jungle&Connector",
+          "instruction": "烟雾覆盖链接区域",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_001",
+      "name": "阳台下闪-Palace",
+      "nameEN": "Under Balcony Flash From Palace",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "弹出",
+      "target": "Under Balcony",
+      "from": "Palace",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/under-balcony-flash-from-palace-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Palace",
+          "instruction": "站在Palace内",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Under Balcony",
+          "instruction": "闪光弹在阳台下方爆开",
+          "action": "立即进点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_002",
+      "name": "Tetris闪-阳台下",
+      "nameEN": "Tetris Flash From Under Balcony",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "弹出",
+      "target": "Tetris",
+      "from": "Under Balcony",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/tetris-flash-from-under-balcony-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Under Balcony",
+          "instruction": "站在阳台下方",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Tetris",
+          "instruction": "闪光弹在俄罗斯方块位爆开",
+          "action": "清A点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_003",
+      "name": "中路瞬间爆闪-窗口",
+      "nameEN": "Mid Instant Pop Flash From Window",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "Window",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "弹出",
+      "target": "Mid",
+      "from": "Window",
+      "img": "https://assets.cs2util.com/mirage/flash/mid/mid-instance-pop-flash-from-window-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Window",
+          "instruction": "站在窗口房内",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Mid",
+          "instruction": "闪光弹在中路瞬间爆开",
+          "action": "抢中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_004",
+      "name": "中路闪-Cart",
+      "nameEN": "Mid Flash From Cart",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "Mid",
+      "side": "CT",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Mid",
+      "from": "Cart",
+      "img": "https://assets.cs2util.com/mirage/flash/mid/mid-flash-from-cart-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Cart",
+          "instruction": "站在小车位",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Mid",
+          "instruction": "闪光弹在中路爆开",
+          "action": "反清中路"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_005",
+      "name": "Jungle自助反清闪",
+      "nameEN": "Retake Flash From Jungle",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "intermediate",
+      "throwType": "弹出",
+      "target": "Jungle",
+      "from": "Jungle",
+      "img": "https://assets.cs2util.com/mirage/flash/jungle/retake-flash-from-jungle-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Jungle",
+          "instruction": "站在Jungle内侧",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Jungle",
+          "instruction": "自助反清闪光",
+          "action": "拉出去打"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_006",
+      "name": "Connector瞬间爆闪-Jungle",
+      "nameEN": "Connector Pop Flash From Jungle",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "Connector",
+      "side": "CT",
+      "difficulty": "advanced",
+      "throwType": "弹出",
+      "target": "Connector",
+      "from": "Jungle",
+      "img": "https://assets.cs2util.com/mirage/flash/connector/connector-pop-flash-from-jungle-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Jungle",
+          "instruction": "站在Jungle",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Connector",
+          "instruction": "Connector瞬间爆闪",
+          "action": "反清链接"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_007",
+      "name": "楼梯闪-楼梯下方",
+      "nameEN": "Stairs Flash From Under Stairs",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "CT",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Stairs",
+      "from": "Under Stairs",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/stairs-flash-from-under-stairs-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Under Stairs",
+          "instruction": "站在楼梯下方",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Stairs",
+          "instruction": "闪光弹在楼梯爆开",
+          "action": "反清楼梯"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_008",
+      "name": "地下通道闪-中路",
+      "nameEN": "Underpass Flash From Mid",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "Mid",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Underpass",
+      "from": "Mid",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/underpass-flash-from-mid-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Mid",
+          "instruction": "站在中路",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Underpass",
+          "instruction": "闪光弹在地下通道爆开",
+          "action": "推进A点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_009",
+      "name": "阳台上方闪-Palace",
+      "nameEN": "Up Balcony Flash From Palace",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "弹出",
+      "target": "Up Balcony",
+      "from": "Palace",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/up-balcony-flash-from-palace-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Palace",
+          "instruction": "站在Palace",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Up Balcony",
+          "instruction": "闪光弹在阳台上方爆开",
+          "action": "清A点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_010",
+      "name": "阳台上方闪-阳台下",
+      "nameEN": "Up Balcony From Under Balcony",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "弹出",
+      "target": "Up Balcony",
+      "from": "Under Balcony",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/up-balcony-from-under-balcony-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Under Balcony",
+          "instruction": "站在阳台下方",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "Up Balcony",
+          "instruction": "闪光弹弹上阳台",
+          "action": "Rush A"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_011",
+      "name": "坡道闪-T家",
+      "nameEN": "Ramp Flash From T Spawn",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "T Spawn",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/ramp-flash-from-t-spawn-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Spawn",
+          "instruction": "站在T家",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "闪光弹在坡道爆开",
+          "action": "推进A点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_012",
+      "name": "坡道闪-T坡道",
+      "nameEN": "Ramp Flash From T Ramp",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "A Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "站投",
+      "target": "Ramp",
+      "from": "T Ramp",
+      "img": "https://assets.cs2util.com/mirage/flash/aSite/ramp-flash-from-t-ramp-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "T Ramp",
+          "instruction": "站在T坡道",
+          "action": "左键站投"
+        },
+        {
+          "callout": "Ramp",
+          "instruction": "闪光弹在坡道爆开",
+          "action": "推进"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_013",
+      "name": "B公寓闪-长椅",
+      "nameEN": "B Apartments Flash From Bench",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "intermediate",
+      "throwType": "弹出",
+      "target": "B Apartments",
+      "from": "Bench",
+      "img": "https://assets.cs2util.com/mirage/flash/b-site/b-apartments-flash-from-bench-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Bench",
+          "instruction": "站在B长椅",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "B Apartments",
+          "instruction": "闪光弹在公寓爆开",
+          "action": "反清公寓"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_014",
+      "name": "B公寓闪-超市窗口",
+      "nameEN": "B Apartments Flash From Market Window",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "CT",
+      "difficulty": "advanced",
+      "throwType": "弹出",
+      "target": "B Apartments",
+      "from": "Market Window",
+      "img": "https://assets.cs2util.com/mirage/flash/b-site/b-apartments-flash-from-market-window-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Market Window",
+          "instruction": "站在超市窗口",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "B Apartments",
+          "instruction": "闪光弹在公寓爆开",
+          "action": "反清公寓"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_015",
+      "name": "B Rush空中爆闪-后巷",
+      "nameEN": "Air Pop Flash For B Rush",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "advanced",
+      "throwType": "站投",
+      "target": "B Site",
+      "from": "Back Alley",
+      "img": "https://assets.cs2util.com/mirage/flash/b-site/air-pop-flash-for-b-rush-from-back-alley-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "Back Alley",
+          "instruction": "站在后巷",
+          "action": "左键站投"
+        },
+        {
+          "callout": "B Site",
+          "instruction": "空中爆闪覆盖B点",
+          "action": "Rush B"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "mir_flash_016",
+      "name": "B闪-B公寓窗口",
+      "nameEN": "B Flash From B Apartments Window",
+      "type": "flash",
+      "mapId": "mirage",
+      "region": "B Site",
+      "side": "T",
+      "difficulty": "intermediate",
+      "throwType": "弹出",
+      "target": "B Site",
+      "from": "B Apartments Window",
+      "img": "https://assets.cs2util.com/mirage/flash/b-site/b-flash-from-b-apartments-window-cover.webp",
+      "video": "",
+      "steps": [
+        {
+          "callout": "B Apartments Window",
+          "instruction": "站在B公寓窗口",
+          "action": "右键弹出"
+        },
+        {
+          "callout": "B Site",
+          "instruction": "闪光弹在B点爆开",
+          "action": "推进B点"
+        }
+      ],
+      "aimImg": "",
+      "resultImg": ""
+    },
+    {
+      "id": "1",
+      "name": "沙二xbox",
+      "nameEN": "1",
+      "type": "smoke",
+      "mapId": "mirage",
+      "region": "",
+      "side": "T",
+      "difficulty": "beginner",
+      "throwType": "跳投",
+      "target": "",
+      "from": "",
+      "img": "/uploads/1780303108298-5lp428.png",
+      "video": "",
+      "aimImg": "",
+      "resultImg": "",
+      "steps": []
+    }
+  ]
+}
